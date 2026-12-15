@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자주 묻는 질문 · ㈜펜테크</title>
+<meta name="claude:search" content="건설보수 기업 ㈜펜테크 홈페이지를 다시 설계한 대학 과제용 웹사이트입니다. 지붕·외벽·바닥 방수 공법, 시공 사례와 유튜브 영상, 회사 연혁과 특허, 자주 묻는 질문, 견적·협약 문의 양식을 담았습니다. 남색 로고 색과 파란 지붕 사진을 중심으로 한 기업 홈페이지 시안입니다.">
+<meta name="description" content="지붕·외벽·바닥 방수 공사에 대해 자주 묻는 질문과 답변.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<aside class="event-strip" id="event-strip" aria-label="진행 중인 행사">
+  <div class="wrap">
+    <span class="tag">무료 진단</span>
+    <p><b>에어레카 출범 기념</b> 2027년 외벽 공사를 계획 중인 공동주택 50개 단지에 외벽 균열을 무료로 진단합니다</p>
+    <a href="cases.html#airreka">자세히 보기</a>
+    <button type="button" class="x" aria-label="안내 닫기">✕</button>
+  </div>
+</aside>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="images/logo.png" alt="㈜펜테크 Paint Technology" width="152" height="40"></a>
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb">☰</button>
+    <nav class="gnb" id="gnb" aria-label="주 메뉴"><a href="tech.html">공법 소개</a><a href="cases.html">시공 사례·영상</a><a href="about.html">회사 소개</a><a href="faq.html" aria-current=page>자주 묻는 질문</a></nav>
+    <a class="btn main" href="contact.html">상담·견적 문의</a>
+  </div>
+</header>
+<main>
+<section class="sub-hero">
+  <div class="wrap">
+    <h1>자주 묻는 질문</h1>
+    <p>상담 전에 많이 물어보시는 내용을 쉬운 말로 정리했습니다. 궁금한 말을 넣어 찾거나, 질문을 누르면 답이 열립니다.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap" style="max-width:980px">
+    <form class="search" id="faq-search" role="search" action="faq.html" method="get">
+      <label for="faq-q" class="sr">질문 검색</label>
+      <input type="search" id="faq-q" name="q" placeholder="예: 누수, 균열, 냄새, 겨울">
+      <button class="btn main" type="submit">찾기</button>
+    </form>
+    <p class="count" id="faq-count" aria-live="polite"></p>
+    <p class="related" id="faq-related" hidden></p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center">
+      <div class="chips" id="faq-chips" role="group" aria-label="질문 분류" style="margin:0"><button class="chip" type="button" data-cat="all" aria-pressed="true">전체</button><button class="chip" type="button" data-cat="지붕" aria-pressed="false">지붕</button><button class="chip" type="button" data-cat="외벽" aria-pressed="false">외벽</button><button class="chip" type="button" data-cat="바닥" aria-pressed="false">바닥</button></div>
+      <button class="chip" type="button" id="faq-all">모두 펼치기</button>
+    </div>
+    <ul class="faq" id="faq-list" style="margin-top:24px">
+      <li data-cat="지붕">
+        <button type="button" aria-expanded="false" aria-controls="a1" id="q1"><span><span class="tag">지붕</span>경사진 지붕에도 방수공사를 할 수 있나요?</span></button>
+        <div class="ans" id="a1" role="region" aria-labelledby="q1" hidden>네, 경사지붕에도 시공할 수 있습니다. 경사와 지붕 모양, 지금 마감 상태에 따라 방법이 달라지므로 먼저 현장을 진단한 뒤 정합니다.</div>
+      </li>
+      <li data-cat="지붕">
+        <button type="button" aria-expanded="false" aria-controls="a2" id="q2"><span><span class="tag">지붕</span>기존 방수층을 다 걷어내야 하나요? 폐기물이 많이 나오지 않나요?</span></button>
+        <div class="ans" id="a2" role="region" aria-labelledby="q2" hidden>방수층 손상이 심하면 걷어내야 하지만, 구조가 안정적이면 기존 층 위에 덮어 시공할 수 있습니다. 덮어 시공하면 공사 기간과 폐기물 처리 비용이 줄어듭니다.</div>
+      </li>
+      <li data-cat="지붕">
+        <button type="button" aria-expanded="false" aria-controls="a3" id="q3"><span><span class="tag">지붕</span>금속기와가 찌그러졌는데 실리콘을 쏘거나 교체해야 하나요?</span></button>
+        <div class="ans" id="a3" role="region" aria-labelledby="q3" hidden>실리콘은 임시방편입니다. 루프가드 복합시트가 기와의 굴곡을 따라 방수층을 만들기 때문에 교체하지 않고도 해결할 수 있습니다.</div>
+      </li>
+      <li data-cat="지붕">
+        <button type="button" aria-expanded="false" aria-controls="a4" id="q4"><span><span class="tag">지붕</span>실리콘 방수는 무엇이 문제인가요?</span></button>
+        <div class="ans" id="a4" role="region" aria-labelledby="q4" hidden>시간이 지나면 딱딱하게 굳어 갈라지고 떨어집니다. 햇빛과 비를 그대로 맞는 곳에서는 특히 빨리 낡습니다.</div>
+      </li>
+      <li data-cat="지붕">
+        <button type="button" aria-expanded="false" aria-controls="a5" id="q5"><span><span class="tag">지붕</span>옥상에 물이 오래 고여 있으면 누수가 되지 않나요?</span></button>
+        <div class="ans" id="a5" role="region" aria-labelledby="q5" hidden>누수는 대부분 끝단과 이음부에서 생깁니다. 루프가드는 이 부위를 들뜸 없이 하나로 이어 시공해 누수 위험을 낮춥니다.</div>
+      </li>
+      <li data-cat="지붕">
+        <button type="button" aria-expanded="false" aria-controls="a6" id="q6"><span><span class="tag">지붕</span>태풍이 오면 후레싱이 떨어지지 않나요?</span></button>
+        <div class="ans" id="a6" role="region" aria-labelledby="q6" hidden>복합시트로 지붕과 처마를 끊김 없이 이어 시공하기 때문에, 부재 하나하나가 따로 떨어질 위험을 줄입니다.</div>
+      </li>
+      <li data-cat="지붕">
+        <button type="button" aria-expanded="false" aria-controls="a7" id="q7"><span><span class="tag">지붕</span>개인 주택은 직접 시공할 수도 있나요?</span></button>
+        <div class="ans" id="a7" role="region" aria-labelledby="q7" hidden>구조가 단순하고 작업이 쉬운 구간이라면 제한적으로 가능합니다. 그 밖의 경우에는 전문가 시공을 권합니다.</div>
+      </li>
+      <li data-cat="외벽">
+        <button type="button" aria-expanded="false" aria-controls="a8" id="q8"><span><span class="tag">외벽</span>외벽에 생긴 작은 균열도 꼭 보수해야 하나요?</span></button>
+        <div class="ans" id="a8" role="region" aria-labelledby="q8" hidden>작은 균열이라도 물이 스며들면 점점 커집니다. 일찍 보수할수록 비용을 아낄 수 있습니다.</div>
+      </li>
+      <li data-cat="외벽">
+        <button type="button" aria-expanded="false" aria-controls="a9" id="q9"><span><span class="tag">외벽</span>외벽 균열은 실리콘이나 페인트로 막으면 되지 않나요?</span></button>
+        <div class="ans" id="a9" role="region" aria-labelledby="q9" hidden>겉만 막으면 다시 갈라질 가능성이 큽니다. 속을 보강하고 방수층을 만들어야 오래갑니다.</div>
+      </li>
+      <li data-cat="외벽">
+        <button type="button" aria-expanded="false" aria-controls="a10" id="q10"><span><span class="tag">외벽</span>오래된 ALC 외벽은 무엇이 가장 문제인가요?</span></button>
+        <div class="ans" id="a10" role="region" aria-labelledby="q10" hidden>물을 잘 빨아들이고 얼었다 녹기를 반복하면서 균열이 커지고 표면이 약해집니다. 심하면 조각이 떨어질 위험도 있습니다.</div>
+      </li>
+      <li data-cat="외벽">
+        <button type="button" aria-expanded="false" aria-controls="a11" id="q11"><span><span class="tag">외벽</span>드라이비트나 타일 외벽도 방수할 수 있나요?</span></button>
+        <div class="ans" id="a11" role="region" aria-labelledby="q11" hidden>누수 원인과 부위에 따라 가능합니다. 지금 외관을 최대한 살리면서 시공할 수 있습니다.</div>
+      </li>
+      <li data-cat="바닥">
+        <button type="button" aria-expanded="false" aria-controls="a12" id="q12"><span><span class="tag">바닥</span>펜터가드는 어떤 곳에 시공하나요?</span></button>
+        <div class="ans" id="a12" role="region" aria-labelledby="q12" hidden>지하주차장, 기계실, 창고, 상가 바닥처럼 습기와 마모가 계속되는 곳에 씁니다.</div>
+      </li>
+      <li data-cat="바닥">
+        <button type="button" aria-expanded="false" aria-controls="a13" id="q13"><span><span class="tag">바닥</span>시공 후 언제부터 다닐 수 있나요?</span></button>
+        <div class="ans" id="a13" role="region" aria-labelledby="q13" hidden>사람은 다음 날 오전부터, 차량은 약 24시간 뒤부터 다닐 수 있습니다.</div>
+      </li>
+      <li data-cat="바닥">
+        <button type="button" aria-expanded="false" aria-controls="a14" id="q14"><span><span class="tag">바닥</span>지하주차장 공사 때 냄새 민원이 걱정됩니다.</span></button>
+        <div class="ans" id="a14" role="region" aria-labelledby="q14" hidden>펜터가드는 냄새와 자극이 적게 설계되어 일반 에폭시나 우레탄보다 냄새가 덜합니다.</div>
+      </li>
+      <li data-cat="바닥">
+        <button type="button" aria-expanded="false" aria-controls="a15" id="q15"><span><span class="tag">바닥</span>겨울에도 시공할 수 있나요?</span></button>
+        <div class="ans" id="a15" role="region" aria-labelledby="q15" hidden>아주 추운 시기를 빼면 온도와 날씨 조건이 맞을 때 시공할 수 있습니다. 조건이 맞지 않으면 시기를 조정합니다.</div>
+      </li>
+      <li data-cat="바닥">
+        <button type="button" aria-expanded="false" aria-controls="a16" id="q16"><span><span class="tag">바닥</span>폴리우레아는 우레탄·에폭시와 무엇이 다른가요?</span></button>
+        <div class="ans" id="a16" role="region" aria-labelledby="q16" hidden>에폭시의 단단함과 내화학성, 우레탄의 탄성을 함께 갖춘 소재입니다. 약 30초 안팎으로 굳어 공사 기간이 짧습니다.</div>
+      </li>
+      <li data-cat="바닥">
+        <button type="button" aria-expanded="false" aria-controls="a17" id="q17"><span><span class="tag">바닥</span>미끄럼방지 포장재는 어디에 쓰나요?</span></button>
+        <div class="ans" id="a17" role="region" aria-labelledby="q17" hidden>어린이·노인보호구역, 교차로, 교량, 지하차도처럼 차량 안전이 중요한 곳에 씁니다.</div>
+      </li>
+    </ul>
+    <p class="empty" id="faq-empty" hidden>찾는 말이 들어간 질문이 없습니다. 다른 말로 찾아보시거나, 아래 문의 양식에 남겨 주세요.</p>
+    <div class="box" style="margin-top:40px;background:var(--sky);border:0">
+      <h3>찾는 답이 없으신가요?</h3>
+      <p>건물 상태를 알려주시면 담당자가 연락드립니다.</p>
+      <a class="btn main" href="contact.html">견적 문의 남기기</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<section class="cta">
+  <div class="wrap">
+    <div>
+      <h2>우리 건물, 어디부터 손봐야 할까요?</h2>
+      <p>지붕·외벽·바닥 어디든 상태를 알려주시면 맞는 공법을 안내해 드립니다.</p>
+    </div>
+    <div class="acts">
+      <a class="btn white" href="contact.html">견적 문의 남기기</a>
+      <a class="btn line" href="tel:1599-7041">전화 1599-7041</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="images/logo.png" alt="㈜펜테크" width="137" height="36"></a>
+    <dl>
+      <dt>본사 &amp; 기업부설연구소</dt><dd>인천광역시 서해구 보도진로73번길 10</dd>
+      <dt>제2공장</dt><dd>인천광역시 서해구 백범로810번길 27-1</dd>
+      <dt>고객문의</dt><dd>1599-7041</dd>
+    </dl>
+    <div class="sns">
+      <a href="https://www.youtube.com/@roofmanTV" target="_blank" rel="noopener">유튜브 옥상남TV</a>
+      <a href="https://blog.naver.com/p5727804" target="_blank" rel="noopener">네이버 블로그</a>
+      <a href="contact.html#partner">협약 문의</a>
+    </div>
+    <p class="copy">Copyright 펜테크. All rights reserved. · 이 사이트는 pentech.kr에 공개된 자료로 만든 대학 수업 과제용 개편안입니다.</p>
+  </div>
+</footer>
+<nav class="quick" aria-label="빠른 상담">
+  <a class="q-tel" href="tel:1599-7041" aria-label="전화 상담 1599-7041" title="전화 상담 1599-7041"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></span></a>
+  <a class="q-ask" href="contact.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.3-.2 1.3-.8 2.6-1.8 3.6 2.1-.1 4-1 5.3-2.2.8.2 1.6.3 2.5.3 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></span>상담문의</a>
+</nav>
+<script src="js/main.js"></script>
+</body>
+</html>

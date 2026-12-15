@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상담·견적 문의 · ㈜펜테크</title>
+<meta name="claude:search" content="건설보수 기업 ㈜펜테크 홈페이지를 다시 설계한 대학 과제용 웹사이트입니다. 지붕·외벽·바닥 방수 공법, 시공 사례와 유튜브 영상, 회사 연혁과 특허, 자주 묻는 질문, 견적·협약 문의 양식을 담았습니다. 남색 로고 색과 파란 지붕 사진을 중심으로 한 기업 홈페이지 시안입니다.">
+<meta name="description" content="지붕·외벽·바닥 공사 견적 문의와 협약사 문의.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<aside class="event-strip" id="event-strip" aria-label="진행 중인 행사">
+  <div class="wrap">
+    <span class="tag">무료 진단</span>
+    <p><b>에어레카 출범 기념</b> 2027년 외벽 공사를 계획 중인 공동주택 50개 단지에 외벽 균열을 무료로 진단합니다</p>
+    <a href="cases.html#airreka">자세히 보기</a>
+    <button type="button" class="x" aria-label="안내 닫기">✕</button>
+  </div>
+</aside>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="images/logo.png" alt="㈜펜테크 Paint Technology" width="152" height="40"></a>
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb">☰</button>
+    <nav class="gnb" id="gnb" aria-label="주 메뉴"><a href="tech.html">공법 소개</a><a href="cases.html">시공 사례·영상</a><a href="about.html">회사 소개</a><a href="faq.html">자주 묻는 질문</a></nav>
+    <a class="btn main" href="contact.html">상담·견적 문의</a>
+  </div>
+</header>
+<main>
+<section class="band ask-band">
+  <div class="wrap" style="max-width:900px">
+    <h1 class="ask-h">상담·견적 문의</h1>
+    <p class="lead">건물 상태를 간단히 적어 주시면 맞는 공법과 견적을 안내해 드립니다. 급하시면 <a href="tel:1599-7041"><b>1599-7041</b></a>로 전화 주세요.</p>
+    <div class="tabs" role="tablist" id="ask-tabs" aria-label="문의 유형" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <button class="tab" role="tab" id="t-quote" aria-controls="p-ask" data-hash="quote">견적 문의<small>관리소장님·건물주</small></button>
+      <button class="tab" role="tab" id="t-partner" aria-controls="p-ask" data-hash="partner">협약 문의<small>시공 파트너 기업</small></button>
+    </div>
+
+    <div id="p-ask" role="tabpanel">
+      <form class="form" id="ask-form" novalidate>
+        <input type="hidden" id="f-type" value="견적 문의">
+
+        <div>
+          <label for="f-name">담당자 이름 <span class="req">*</span></label>
+          <input type="text" id="f-name" name="name" autocomplete="name" placeholder="예: 홍길동" aria-describedby="f-name-err">
+          <p class="err" id="f-name-err" aria-live="polite"></p>
+        </div>
+        <div>
+          <label for="f-org">단지명·회사명 <span class="req">*</span></label>
+          <input type="text" id="f-org" name="org" autocomplete="organization" placeholder="예: OO아파트 관리사무소" aria-describedby="f-org-err">
+          <p class="err" id="f-org-err" aria-live="polite"></p>
+        </div>
+        <div>
+          <label for="f-tel">연락처 <span class="req">*</span></label>
+          <input type="tel" id="f-tel" name="tel" autocomplete="tel" inputmode="numeric" placeholder="010-0000-0000" aria-describedby="f-tel-err">
+          <p class="err" id="f-tel-err" aria-live="polite"></p>
+        </div>
+        <div>
+          <label for="f-mail">이메일 <span class="note">(선택)</span></label>
+          <input type="email" id="f-mail" name="email" autocomplete="email" placeholder="example@email.com" aria-describedby="f-mail-err">
+          <p class="err" id="f-mail-err" aria-live="polite"></p>
+        </div>
+
+        <fieldset class="full only-quote">
+          <legend>공사가 필요한 곳 <span class="note">(여러 개 고를 수 있어요)</span></legend>
+          <div class="checks">
+            <label><input type="checkbox" name="part" value="지붕·옥상"> 지붕·옥상</label>
+            <label><input type="checkbox" name="part" value="외벽"> 외벽</label>
+            <label><input type="checkbox" name="part" value="바닥·주차장"> 바닥·주차장</label>
+            <label><input type="checkbox" name="part" value="외벽 진단" id="f-part-airreka"> 외벽 무료 진단(에어레카)</label>
+            <label><input type="checkbox" name="part" value="잘 모르겠음"> 잘 모르겠어요</label>
+          </div>
+        </fieldset>
+
+        <div class="full">
+          <label for="f-msg">문의 내용 <span class="req">*</span></label>
+          <textarea id="f-msg" name="message" placeholder="예: 15층 아파트 옥상에서 비가 오면 꼭대기 층 천장에 물이 샙니다. 우레탄 방수는 5년 전에 했습니다." aria-describedby="f-msg-err"></textarea>
+          <p class="err" id="f-msg-err" aria-live="polite"></p>
+        </div>
+
+        <div class="full">
+          <label class="agree"><input type="checkbox" id="f-agree"> 개인정보 수집에 동의합니다. 문의에 답하는 목적으로만 쓰고, 답변 후 파기합니다.</label>
+          <p class="err" id="f-agree-err" aria-live="polite"></p>
+        </div>
+
+        <div class="full">
+          <button class="btn main" type="submit" style="width:100%">문의 남기기</button>
+          <p class="note" style="margin-top:10px">과제용 양식입니다. 입력 확인만 하고 실제로 보내지는 않습니다.</p>
+        </div>
+      </form>
+
+      <div class="done" id="done" hidden>
+        <h3 tabindex="-1">입력이 확인되었습니다</h3>
+        <p>아래 내용으로 문의가 접수되는 화면입니다. 실제 사이트라면 담당자가 연락드립니다.</p>
+        <ul id="done-list"></ul>
+        <button class="btn line" type="button" id="again" style="color:var(--navy)">새 문의 작성</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="images/logo.png" alt="㈜펜테크" width="137" height="36"></a>
+    <dl>
+      <dt>본사 &amp; 기업부설연구소</dt><dd>인천광역시 서해구 보도진로73번길 10</dd>
+      <dt>제2공장</dt><dd>인천광역시 서해구 백범로810번길 27-1</dd>
+      <dt>고객문의</dt><dd>1599-7041</dd>
+    </dl>
+    <div class="sns">
+      <a href="https://www.youtube.com/@roofmanTV" target="_blank" rel="noopener">유튜브 옥상남TV</a>
+      <a href="https://blog.naver.com/p5727804" target="_blank" rel="noopener">네이버 블로그</a>
+      <a href="contact.html#partner">협약 문의</a>
+    </div>
+    <p class="copy">Copyright 펜테크. All rights reserved. · 이 사이트는 pentech.kr에 공개된 자료로 만든 대학 수업 과제용 개편안입니다.</p>
+  </div>
+</footer>
+<nav class="quick" aria-label="빠른 상담">
+  <a class="q-tel" href="tel:1599-7041" aria-label="전화 상담 1599-7041" title="전화 상담 1599-7041"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></span></a>
+  <a class="q-ask" href="contact.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.3-.2 1.3-.8 2.6-1.8 3.6 2.1-.1 4-1 5.3-2.2.8.2 1.6.3 2.5.3 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></span>상담문의</a>
+</nav>
+<script src="js/main.js"></script>
+</body>
+</html>
