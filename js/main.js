@@ -1,6 +1,6 @@
 /* ㈜펜테크 리뉴얼 사이트 - 공통 스크립트
    0) 행사 띠 닫기, 첫 화면 전환 효과, 스크롤하면 나타나는 효과
-   1) 상단 메뉴·펼침 메뉴, 하단 메뉴 열고 닫기  2) 탭 전환·하위 메뉴 줄  3) 자주 묻는 질문 검색·열고 닫기
+   1) 상단 메뉴·펼침 메뉴, 하단 메뉴 열고 닫기  2) 탭 전환(뒤로가기 포함)·협약사 지역 고르기·인증서 크게 보기  3) 자주 묻는 질문 검색·열고 닫기
    4) 옥상남TV 영상 문제별 분류  5) 문의 폼 입력 확인 (서버 전송 없음) */
 {
   const $ = (s, el = document) => el.querySelector(s);
@@ -131,10 +131,11 @@
     }));
   }
 
-  /* 2) 탭 전환 (공법 소개, 문의 유형) - 주소의 #이름으로 바로 열 수 있음 */
+  /* 2) 탭 전환 (공법소개, 시공사례, 회사소개, 고객지원, 문의) - 주소의 #이름으로 바로 열 수 있음
+     탭을 누르면 주소에 #이름이 새로 쌓여 뒤로가기로 앞의 탭으로 돌아감 (화살표 키로 옮길 때는 쌓지 않음) */
   $$('[role=tablist]').forEach((list) => {
     const tabs = $$('[role=tab]', list);
-    const show = (tab, push) => {
+    const show = (tab, mode) => {
       tabs.forEach((t) => {
         const on = t === tab;
         t.setAttribute('aria-selected', on);
@@ -144,37 +145,79 @@
       });
       const panel = document.getElementById(tab.getAttribute('aria-controls'));
       if (panel) panel.hidden = false;
-      if (push && tab.dataset.hash) history.replaceState(null, '', '#' + tab.dataset.hash);
-      list.dispatchEvent(new CustomEvent('tabchange', { detail: tab.dataset.hash }));
+      const h = tab.dataset.hash;
+      if (mode && h && location.hash !== '#' + h) {
+        try { history[mode === 'push' ? 'pushState' : 'replaceState'](null, '', '#' + h); } catch (err) { /* 미리보기 화면에서는 주소를 못 바꿀 수 있음 */ }
+      }
+      list.dispatchEvent(new CustomEvent('tabchange', { detail: h }));
     };
     tabs.forEach((t, i) => {
-      t.addEventListener('click', () => show(t, true));
+      t.addEventListener('click', () => show(t, 'push'));
       t.addEventListener('keydown', (e) => {
-        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-        if (!d) return;
-        const n = tabs[(i + d + tabs.length) % tabs.length];
+        const n = e.key === 'ArrowRight' ? tabs[(i + 1) % tabs.length]
+          : e.key === 'ArrowLeft' ? tabs[(i - 1 + tabs.length) % tabs.length]
+          : e.key === 'Home' ? tabs[0]
+          : e.key === 'End' ? tabs[tabs.length - 1] : null;
+        if (!n) return;
+        e.preventDefault();
         n.focus();
-        show(n, true);
+        show(n, 'replace');
       });
     });
-    const fromHash = () => {
+    const fromHash = (e) => {
       const h = location.hash.slice(1);
       const t = tabs.find((x) => x.dataset.hash === h) || tabs[0];
-      show(t, false);
+      show(t, null);
+      // 같은 쪽에서 메뉴·푸터 링크로 탭을 바꿨는데 탭 줄이 화면 위로 지나가 있으면 탭 줄로 올라감
+      const bar = list.closest('.lnb') || list;
+      if (e && e.type === 'hashchange' && t.dataset.hash === h && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: 'start' });
     };
     window.addEventListener('hashchange', fromHash);
+    window.addEventListener('popstate', fromHash);
     fromHash();
   });
 
-  // 하위 메뉴 줄(시공사례·회사소개): 주소의 #과 같은 구역 링크를 고른 상태로 표시
-  const lnbLinks = $$('.lnb a[href^="#"]');
-  if (lnbLinks.length) {
-    const mark = () => lnbLinks.forEach((a) => {
-      if (a.getAttribute('href') === location.hash) a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
-    });
-    window.addEventListener('hashchange', mark);
-    mark();
+  /* 2-1) 협약사 찾기 - 지역을 고르면 그 지역 협약사만 보임 */
+  const ptList = $('#pt-list');
+  if (ptList) {
+    const rows = $$('tbody tr', ptList);
+    const ptCount = $('#pt-count');
+    const ptChips = $$('#pt-chips .chip');
+    const pick = (r) => {
+      let n = 0;
+      rows.forEach((tr) => {
+        const ok = r === 'all' || tr.dataset.region === r;
+        tr.hidden = !ok;
+        if (ok) n += 1;
+      });
+      if (ptCount) ptCount.textContent = `${r === 'all' ? '전체' : r} 협약사 ${n}곳`;
+    };
+    ptChips.forEach((c) => c.addEventListener('click', () => {
+      ptChips.forEach((x) => x.setAttribute('aria-pressed', x === c));
+      pick(c.dataset.region);
+    }));
+    pick('all');
+  }
+
+  /* 2-2) 특허·인증 사진 크게 보기 - 닫기 버튼, Esc, 바깥 누르기로 닫힘 */
+  const view = $('#cert-view');
+  if (view && view.showModal) {
+    const big = $('img', view), cap = $('figcaption', view);
+    let from = null;
+    $$('.cert-open').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const img = $('img', a);
+      big.src = a.getAttribute('href');
+      big.alt = img.alt;
+      cap.textContent = img.alt;
+      from = a;
+      view.showModal();
+      $('.lightbox-close', view).focus();
+    }));
+    $('.lightbox-close', view).addEventListener('click', () => view.close());
+    view.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); view.close(); } });
+    view.addEventListener('click', (e) => { if (e.target === view) view.close(); });   // 사진 바깥(어두운 곳)을 누르면 닫힘
+    view.addEventListener('close', () => { big.removeAttribute('src'); if (from) from.focus(); });   // Esc로 닫혀도 누른 사진으로 돌아감
   }
 
   /* 3) 자주 묻는 질문 - 분류 + 낱말 검색 (첫 화면 검색창에서 넘어온 말도 받음) */
@@ -308,6 +351,11 @@
   // 메인: 지붕·외벽·바닥 문제별로 한 편씩
   const picks = $('#video-picks');
   if (picks) picks.innerHTML = ['36cPU5Ue2kc', 'VmghBW3ZedI', 'sOnqqD5pO6A'].map((id) => card(byId(id))).join('');
+
+  // 시공사례 지붕·외벽·바닥 탭: 같은 영상 목록에서 그 부위 영상만
+  $$('[data-videos]').forEach((box) => {
+    box.innerHTML = VIDEOS.filter((v) => v[1] === box.dataset.videos).map(card).join('');
+  });
 
   // 시공 사례: 문제별 영상
   const all = $('#video-all');

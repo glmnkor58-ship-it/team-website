@@ -140,6 +140,10 @@ p{margin:0 0 1em}
 /* 두 칸 배치 */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .split img{border-radius:16px;width:100%}
+.ceo-photo{margin-top:28px;height:auto;aspect-ratio:877/531;object-fit:cover}
+.ceo-msg .lead{margin:0 0 18px}
+.ceo-sign{margin:28px 0 0;padding-top:20px;border-top:1px solid var(--line);color:var(--sub);line-height:1.7}
+.ceo-sign b{color:var(--ink);font-size:1.15rem}
 @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
 
 /* 사진 갤러리 */
@@ -249,9 +253,29 @@ td.ok{color:var(--ok);font-weight:700}
 .time b{display:block;font-size:20px;color:var(--navy)}
 .time span{font-size:16px;color:var(--sub)}
 
-.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;list-style:none;margin:0;padding:0}
-.certs li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:16px}
-.certs li b{display:block;font-size:13px;color:var(--blue)}
+/* 특허·인증 사진 (PC 4개, 휴대폰 2개씩 / 비율 유지, 잘리지 않음) */
+.cert-group{margin:40px 0 16px;display:flex;align-items:baseline;gap:8px}
+.cert-group span{font-size:15px;font-weight:500;color:var(--sub)}
+.cert-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.cert-open{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.cert-open:hover{border-color:var(--blue);box-shadow:0 6px 18px rgba(24,28,97,.12)}
+.cert-open:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.cert-img{display:block;aspect-ratio:595/842;background:var(--soft);padding:10px}
+.cert-img img{display:block;width:100%;height:100%;object-fit:contain}
+.cert-cap{display:block;padding:12px 14px 14px;font-size:15px;line-height:1.5;border-top:1px solid var(--line);word-break:keep-all;overflow-wrap:anywhere}
+.cert-cap b{display:block;font-size:13px;color:var(--blue);margin-bottom:2px}
+.src-note{margin:36px 0 0;font-size:15px;color:var(--sub)}
+.src-note a{color:inherit}
+@media(max-width:760px){.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cert-img{padding:6px}.cert-cap{padding:10px;font-size:14px}}
+/* 크게 보기 창 */
+.lightbox{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;overflow:hidden}
+.lightbox::backdrop{background:rgba(12,14,40,.82)}
+.lightbox[open]{display:flex;align-items:center;justify-content:center}
+.lightbox figure{margin:0;padding:64px 16px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%;max-height:100%}
+.lightbox img{display:block;max-width:min(92vw,900px);max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);width:auto;height:auto;object-fit:contain;background:#fff;border-radius:6px}
+.lightbox figcaption{color:#fff;font-size:16px;text-align:center;max-width:min(92vw,900px)}
+.lightbox-close{position:fixed;top:14px;right:14px;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer}
+.lightbox-close:focus-visible{outline:3px solid #8fc1ff;outline-offset:3px}
 
 /* 상담 유도 띠 */
 .cta{background:var(--blue);color:#fff}
@@ -402,6 +426,40 @@ td.ok{color:var(--ok);font-weight:700}
 /* 문의 쪽: 제목 배너가 없어 제목 아래 원래 자리에서 같은 모양 */
 .lnb-inline{width:auto;margin:0 0 32px;border-bottom:1px solid var(--line)}
 @media(max-width:620px){.lnb-item{min-height:56px}}
+/* 탭 묶음 옆에 다른 쪽으로 가는 링크를 같은 모양으로 (고객지원의 견적 문의) */
+.lnb-bar{display:flex;gap:clamp(4px,3vw,40px);width:max-content;margin:0 auto}
+.lnb-bar .lnb-list{margin:0}
+/* 휴대폰: 탭이 많으면 줄을 바꿔 모두 보이게 (옆으로 밀지 않음) */
+@media(max-width:620px){
+  .lnb-list,.lnb-bar{width:auto;flex-wrap:wrap;justify-content:center;gap:0 2px}
+  .lnb-inline{justify-content:flex-start}
+  .lnb-item{min-height:52px;padding:0 12px}
+}
+
+/* 회사 개요 */
+.overview{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 28px;margin:28px 0 0;background:#fff;border-radius:16px;padding:clamp(20px,3vw,32px)}
+.overview dt{font-weight:700;color:var(--navy)}
+.overview dd{margin:0}
+@media(max-width:620px){.overview{grid-template-columns:minmax(0,1fr);gap:2px}.overview dd{margin-bottom:12px}}
+
+/* 언론보도: 날짜 · 제목(원문 링크) */
+.press{list-style:none;margin:24px 0 0;padding:0;border-top:2px solid var(--navy)}
+.press li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--line)}
+.press time{color:var(--sub);font-size:16px;font-variant-numeric:tabular-nums}
+.press a{color:var(--ink);text-decoration:none}
+.press a:hover{color:var(--blue);text-decoration:underline}
+@media(max-width:620px){.press li{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* 자료 다운로드 */
+.docs{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px}
+.docs li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.docs .doc-t{margin:0;flex:1 1 280px;font-weight:700}
+.docs .kind{display:block;font-size:15px;color:var(--blue)}
+.docs .btn{color:var(--navy)}
+
+/* 협약사 찾기 */
+.partners th:first-child,.partners td:first-child{width:9em;white-space:nowrap}
+.partners td:first-child{color:var(--sub)}
 
 /* 문의 페이지: 양식이 바로 보이게 */
 .ask-band{padding-top:clamp(32px,5vw,56px)}

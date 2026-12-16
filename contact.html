@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>상담·견적 문의 · ㈜펜테크</title>
+<title>견적 문의 · 협약 안내 · ㈜펜테크</title>
 <meta name="claude:search" content="건설보수 기업 ㈜펜테크 홈페이지를 다시 설계한 대학 과제용 웹사이트입니다. 지붕·외벽·바닥 방수 공법, 시공 사례와 유튜브 영상, 회사 연혁과 특허, 자주 묻는 질문, 견적·협약 문의 양식을 담았습니다. 남색 로고 색과 파란 지붕 사진을 중심으로 한 기업 홈페이지 시안입니다.">
-<meta name="description" content="지붕·외벽·바닥 공사 견적 문의와 협약사 문의.">
+<meta name="description" content="지붕·외벽·바닥 공사 견적 문의, 지역별 협약사 목록과 협약 문의.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -47,6 +47,9 @@
             <div class="sub-in">
               <p class="sub-head"><strong>시공사례</strong><span>실제 현장으로 확인하세요</span></p>
               <ul>
+                <li><a href="cases.html#roof">지붕</a></li>
+                <li><a href="cases.html#wall">외벽</a></li>
+                <li><a href="cases.html#floor">바닥</a></li>
                 <li><a href="cases.html#airreka">에어레카 진단</a></li>
                 <li><a href="cases.html#tv">영상</a></li>
               </ul>
@@ -60,19 +63,23 @@
             <div class="sub-in">
               <p class="sub-head"><strong>회사소개</strong><span>믿고 맡길 수 있는 근거</span></p>
               <ul>
+                <li><a href="about.html#overview">회사 개요</a></li>
+                <li><a href="about.html#ceo">CEO 인사말</a></li>
                 <li><a href="about.html#history">연혁</a></li>
                 <li><a href="about.html#cert">특허·인증</a></li>
+                <li><a href="about.html#press">언론보도</a></li>
               </ul>
             </div>
           </div>
         </li>
         <li class="has-sub">
-          <a href="contact.html#partner">협약안내</a>
+          <a href="contact.html#partners">협약안내</a>
           <button type="button" class="sub-btn" aria-expanded="false" aria-controls="sub-partner" aria-label="협약안내 하위 메뉴"></button>
           <div class="sub" id="sub-partner">
             <div class="sub-in">
               <p class="sub-head"><strong>협약안내</strong><span>함께할 협력사를 모집합니다</span></p>
               <ul>
+                <li><a href="contact.html#partners">협약사 찾기</a></li>
                 <li><a href="contact.html#partner">협약 문의</a></li>
               </ul>
             </div>
@@ -85,7 +92,8 @@
             <div class="sub-in">
               <p class="sub-head"><strong>고객지원</strong><span>궁금한 점을 빠르게 해결하세요</span></p>
               <ul>
-                <li><a href="faq.html">자주 묻는 질문</a></li>
+                <li><a href="faq.html#faq">자주 묻는 질문</a></li>
+                <li><a href="faq.html#download">자료 다운로드</a></li>
                 <li><a href="contact.html#quote">견적 문의</a></li>
               </ul>
             </div>
@@ -99,14 +107,15 @@
 <main>
 <section class="band ask-band">
   <div class="wrap" style="max-width:900px">
-    <h1 class="ask-h">상담·견적 문의</h1>
-    <p class="lead">건물 상태를 간단히 적어 주시면 맞는 공법과 견적을 안내해 드립니다. 급하시면 <a href="tel:1599-7041"><b>1599-7041</b></a>로 전화 주세요.</p>
+    <h1 class="ask-h">견적 문의 · 협약 안내</h1>
     <div class="lnb-list lnb-inline" role="tablist" id="ask-tabs" aria-label="문의 유형">
       <button class="lnb-item" type="button" role="tab" id="t-quote" aria-controls="p-ask" data-hash="quote">견적 문의<small>관리소장님·건물주</small></button>
+      <button class="lnb-item" type="button" role="tab" id="t-partners" aria-controls="p-partners" data-hash="partners">협약사 찾기</button>
       <button class="lnb-item" type="button" role="tab" id="t-partner" aria-controls="p-ask" data-hash="partner">협약 문의<small>시공 파트너 기업</small></button>
     </div>
 
     <div id="p-ask" role="tabpanel">
+      <p class="lead">건물 상태를 간단히 적어 주시면 맞는 공법과 견적을 안내해 드립니다. 급하시면 <a href="tel:1599-7041"><b>1599-7041</b></a>로 전화 주세요.</p>
       <form class="form" id="ask-form" novalidate>
         <input type="hidden" id="f-type" value="견적 문의">
 
@@ -166,6 +175,128 @@
         <button class="btn line" type="button" id="again" style="color:var(--navy)">새 문의 작성</button>
       </div>
     </div>
+    <div id="p-partners" role="tabpanel" aria-labelledby="t-partners" hidden>
+      <h2>지역별 협약사</h2>
+      <p class="lead">펜테크 공법으로 함께 시공하는 협약사입니다. 지역을 고르면 그 지역 협약사만 보입니다.</p>
+      <div class="chips" id="pt-chips" role="group" aria-label="지역 고르기">
+        <button class="chip" type="button" data-region="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-region="서울" aria-pressed="false">서울</button>
+        <button class="chip" type="button" data-region="인천" aria-pressed="false">인천</button>
+        <button class="chip" type="button" data-region="대전" aria-pressed="false">대전</button>
+        <button class="chip" type="button" data-region="대구" aria-pressed="false">대구</button>
+        <button class="chip" type="button" data-region="울산" aria-pressed="false">울산</button>
+        <button class="chip" type="button" data-region="부산" aria-pressed="false">부산</button>
+        <button class="chip" type="button" data-region="충청북도" aria-pressed="false">충청북도</button>
+        <button class="chip" type="button" data-region="충청남도" aria-pressed="false">충청남도</button>
+        <button class="chip" type="button" data-region="경상북도" aria-pressed="false">경상북도</button>
+        <button class="chip" type="button" data-region="경상남도" aria-pressed="false">경상남도</button>
+        <button class="chip" type="button" data-region="전라북도" aria-pressed="false">전라북도</button>
+        <button class="chip" type="button" data-region="경기도" aria-pressed="false">경기도</button>
+      </div>
+      <p class="count" id="pt-count" aria-live="polite"></p>
+      <div class="scroll">
+        <table class="partners" id="pt-list">
+          <caption class="sr">지역별 협약사 목록</caption>
+          <thead><tr><th scope="col">지역</th><th scope="col">협약사명</th></tr></thead>
+          <tbody>
+            <tr data-region="서울"><td>서울</td><td>(주)국제특수건설</td></tr>
+            <tr data-region="서울"><td>서울</td><td>(주)명하씨앤씨</td></tr>
+            <tr data-region="서울"><td>서울</td><td>(주)모아씨앤에스</td></tr>
+            <tr data-region="서울"><td>서울</td><td>(주)부영씨엔씨</td></tr>
+            <tr data-region="서울"><td>서울</td><td>㈜성일피앤씨</td></tr>
+            <tr data-region="서울"><td>서울</td><td>㈜세진씨엔씨</td></tr>
+            <tr data-region="서울"><td>서울</td><td>㈜원웅</td></tr>
+            <tr data-region="서울"><td>서울</td><td>㈜윤산씨앤씨</td></tr>
+            <tr data-region="서울"><td>서울</td><td>㈜이음건설</td></tr>
+            <tr data-region="서울"><td>서울</td><td>㈜적산건설</td></tr>
+            <tr data-region="서울"><td>서울</td><td>경창산업개발 주식회사</td></tr>
+            <tr data-region="서울"><td>서울</td><td>새로이건설(주)</td></tr>
+            <tr data-region="서울"><td>서울</td><td>석진건설㈜</td></tr>
+            <tr data-region="서울"><td>서울</td><td>세일산업개발㈜</td></tr>
+            <tr data-region="서울"><td>서울</td><td>씨엔에스건설(주)</td></tr>
+            <tr data-region="서울"><td>서울</td><td>이루미건설 주식회사</td></tr>
+            <tr data-region="서울"><td>서울</td><td>주식회사 미르건설</td></tr>
+            <tr data-region="서울"><td>서울</td><td>주식회사 엘에스도장건설</td></tr>
+            <tr data-region="서울"><td>서울</td><td>주식회사 정광이엔씨</td></tr>
+            <tr data-region="서울"><td>서울</td><td>주식회사 효성씨앤씨</td></tr>
+            <tr data-region="서울"><td>서울</td><td>태원건설㈜</td></tr>
+            <tr data-region="서울"><td>서울</td><td>하나건설공사 주식회사</td></tr>
+            <tr data-region="서울"><td>서울</td><td>효원이엔씨㈜</td></tr>
+            <tr data-region="인천"><td>인천</td><td>㈜서전이엔씨</td></tr>
+            <tr data-region="인천"><td>인천</td><td>㈜수산기업</td></tr>
+            <tr data-region="인천"><td>인천</td><td>㈜씨케이건설</td></tr>
+            <tr data-region="인천"><td>인천</td><td>삼정아이엔지건설㈜</td></tr>
+            <tr data-region="인천"><td>인천</td><td>주식회사 본이앤씨</td></tr>
+            <tr data-region="인천"><td>인천</td><td>주식회사 정문씨앤씨</td></tr>
+            <tr data-region="인천"><td>인천</td><td>지유건 주식회사</td></tr>
+            <tr data-region="대전"><td>대전</td><td>㈜아트텍</td></tr>
+            <tr data-region="대전"><td>대전</td><td>신한건설산업㈜</td></tr>
+            <tr data-region="대전"><td>대전</td><td>하린이앤씨주식회사</td></tr>
+            <tr data-region="대구"><td>대구</td><td>㈜미화건설</td></tr>
+            <tr data-region="대구"><td>대구</td><td>(주)예화건설</td></tr>
+            <tr data-region="대구"><td>대구</td><td>(주)이두건설</td></tr>
+            <tr data-region="대구"><td>대구</td><td>주식회사 제이비이엔씨</td></tr>
+            <tr data-region="울산"><td>울산</td><td>㈜일진건설</td></tr>
+            <tr data-region="부산"><td>부산</td><td>㈜건양산업</td></tr>
+            <tr data-region="부산"><td>부산</td><td>㈜삼강기업</td></tr>
+            <tr data-region="부산"><td>부산</td><td>㈜은화</td></tr>
+            <tr data-region="부산"><td>부산</td><td>(주)일성기업</td></tr>
+            <tr data-region="부산"><td>부산</td><td>(주)통영산업건설</td></tr>
+            <tr data-region="부산"><td>부산</td><td>㈜흥산건설산업</td></tr>
+            <tr data-region="부산"><td>부산</td><td>건진개발㈜</td></tr>
+            <tr data-region="부산"><td>부산</td><td>주식회사 서한기업</td></tr>
+            <tr data-region="부산"><td>부산</td><td>주식회사 조광피엔텍</td></tr>
+            <tr data-region="부산"><td>부산</td><td>희민건설주식회사</td></tr>
+            <tr data-region="충청북도"><td>충청북도</td><td>㈜대림기업</td></tr>
+            <tr data-region="충청북도"><td>충청북도</td><td>로토텍다이아몬드㈜</td></tr>
+            <tr data-region="충청북도"><td>충청북도</td><td>상연토건㈜</td></tr>
+            <tr data-region="충청북도"><td>충청북도</td><td>주식회사 금도</td></tr>
+            <tr data-region="충청남도"><td>충청남도</td><td>(주)기림이앤씨</td></tr>
+            <tr data-region="충청남도"><td>충청남도</td><td>㈜도원씨엔씨</td></tr>
+            <tr data-region="충청남도"><td>충청남도</td><td>알지씨앤씨(주)</td></tr>
+            <tr data-region="충청남도"><td>충청남도</td><td>제일특수케미칼㈜</td></tr>
+            <tr data-region="충청남도"><td>충청남도</td><td>주식회사 에이원건설</td></tr>
+            <tr data-region="충청남도"><td>충청남도</td><td>주식회사 채우건설</td></tr>
+            <tr data-region="경상북도"><td>경상북도</td><td>주식회사 에스비건설</td></tr>
+            <tr data-region="경상북도"><td>경상북도</td><td>주식회사 행복을주는사람들</td></tr>
+            <tr data-region="경상남도"><td>경상남도</td><td>㈜은성이엔씨</td></tr>
+            <tr data-region="경상남도"><td>경상남도</td><td>유현건설 주식회사</td></tr>
+            <tr data-region="경상남도"><td>경상남도</td><td>주식회사 경성기업</td></tr>
+            <tr data-region="경상남도"><td>경상남도</td><td>주식회사 금환기업</td></tr>
+            <tr data-region="경상남도"><td>경상남도</td><td>주식회사 덕경</td></tr>
+            <tr data-region="경상남도"><td>경상남도</td><td>주식회사 케이원씨앤씨</td></tr>
+            <tr data-region="경상남도"><td>경상남도</td><td>주식회사 화옥산업</td></tr>
+            <tr data-region="경상남도"><td>경상남도</td><td>케이.비건설㈜</td></tr>
+            <tr data-region="전라북도"><td>전라북도</td><td>(주)남성이앤씨</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>(주)경하이앤씨</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>(주)뉴영진</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>(주)대성이앤씨</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>㈜레인보우테크</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>(주)신현공사</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>(주)에스엠에이</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>㈜용우테크</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>㈜지호건설</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>(주)효덕산업</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>금정산업㈜</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>신화건설㈜</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>엘케이개발(주)</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>주식회사 더세움</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>주식회사 두영이앤씨</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>주식회사 삼인유엔아이</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>주식회사 스타건설</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>주식회사 에이플러스건설</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>주식회사 에이피티건설</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>주식회사 예은건설</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>주식회사 혜인</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>초담건설㈜</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>피티코리아㈜</td></tr>
+            <tr data-region="경기도"><td>경기도</td><td>한별이엔씨 주식회사</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:12px">출처: <a href="https://www.pentech.kr/kor/partner/list.html" target="_blank" rel="noopener">pentech.kr 협력기업 › 협약사 리스트</a></p>
+      <p>펜테크와 협약을 원하시면 <a href="#partner">협약 문의</a>를 남겨 주세요.</p>
+    </div>
   </div>
 </section>
 
@@ -185,6 +316,9 @@
       <div class="fm-col">
         <h2 class="fm-h"><a class="fm-link" href="cases.html">시공사례</a><button type="button" class="fm-btn" aria-expanded="false" aria-controls="fm-cases">시공사례</button></h2>
         <ul class="fm-list" id="fm-cases">
+          <li><a href="cases.html#roof">지붕</a></li>
+          <li><a href="cases.html#wall">외벽</a></li>
+          <li><a href="cases.html#floor">바닥</a></li>
           <li><a href="cases.html#airreka">에어레카 진단</a></li>
           <li><a href="cases.html#tv">영상</a></li>
         </ul>
@@ -192,20 +326,25 @@
       <div class="fm-col">
         <h2 class="fm-h"><a class="fm-link" href="about.html">회사소개</a><button type="button" class="fm-btn" aria-expanded="false" aria-controls="fm-about">회사소개</button></h2>
         <ul class="fm-list" id="fm-about">
+          <li><a href="about.html#overview">회사 개요</a></li>
+          <li><a href="about.html#ceo">CEO 인사말</a></li>
           <li><a href="about.html#history">연혁</a></li>
           <li><a href="about.html#cert">특허·인증</a></li>
+          <li><a href="about.html#press">언론보도</a></li>
         </ul>
       </div>
       <div class="fm-col">
-        <h2 class="fm-h"><a class="fm-link" href="contact.html#partner">협약안내</a><button type="button" class="fm-btn" aria-expanded="false" aria-controls="fm-partner">협약안내</button></h2>
+        <h2 class="fm-h"><a class="fm-link" href="contact.html#partners">협약안내</a><button type="button" class="fm-btn" aria-expanded="false" aria-controls="fm-partner">협약안내</button></h2>
         <ul class="fm-list" id="fm-partner">
+          <li><a href="contact.html#partners">협약사 찾기</a></li>
           <li><a href="contact.html#partner">협약 문의</a></li>
         </ul>
       </div>
       <div class="fm-col">
         <h2 class="fm-h"><a class="fm-link" href="faq.html">고객지원</a><button type="button" class="fm-btn" aria-expanded="false" aria-controls="fm-support">고객지원</button></h2>
         <ul class="fm-list" id="fm-support">
-          <li><a href="faq.html">자주 묻는 질문</a></li>
+          <li><a href="faq.html#faq">자주 묻는 질문</a></li>
+          <li><a href="faq.html#download">자료 다운로드</a></li>
           <li><a href="contact.html#quote">견적 문의</a></li>
         </ul>
       </div>

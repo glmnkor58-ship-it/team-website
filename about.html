@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>회사 소개 · ㈜펜테크</title>
 <meta name="claude:search" content="건설보수 기업 ㈜펜테크 홈페이지를 다시 설계한 대학 과제용 웹사이트입니다. 지붕·외벽·바닥 방수 공법, 시공 사례와 유튜브 영상, 회사 연혁과 특허, 자주 묻는 질문, 견적·협약 문의 양식을 담았습니다. 남색 로고 색과 파란 지붕 사진을 중심으로 한 기업 홈페이지 시안입니다.">
-<meta name="description" content="건설보수 전문 기업 ㈜펜테크의 대표 인사말, 연혁, 특허와 인증.">
+<meta name="description" content="건설보수 전문 기업 ㈜펜테크의 회사 개요, CEO 인사말, 연혁, 특허와 인증.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -47,6 +47,9 @@
             <div class="sub-in">
               <p class="sub-head"><strong>시공사례</strong><span>실제 현장으로 확인하세요</span></p>
               <ul>
+                <li><a href="cases.html#roof">지붕</a></li>
+                <li><a href="cases.html#wall">외벽</a></li>
+                <li><a href="cases.html#floor">바닥</a></li>
                 <li><a href="cases.html#airreka">에어레카 진단</a></li>
                 <li><a href="cases.html#tv">영상</a></li>
               </ul>
@@ -60,19 +63,23 @@
             <div class="sub-in">
               <p class="sub-head"><strong>회사소개</strong><span>믿고 맡길 수 있는 근거</span></p>
               <ul>
+                <li><a href="about.html#overview">회사 개요</a></li>
+                <li><a href="about.html#ceo">CEO 인사말</a></li>
                 <li><a href="about.html#history">연혁</a></li>
                 <li><a href="about.html#cert">특허·인증</a></li>
+                <li><a href="about.html#press">언론보도</a></li>
               </ul>
             </div>
           </div>
         </li>
         <li class="has-sub">
-          <a href="contact.html#partner">협약안내</a>
+          <a href="contact.html#partners">협약안내</a>
           <button type="button" class="sub-btn" aria-expanded="false" aria-controls="sub-partner" aria-label="협약안내 하위 메뉴"></button>
           <div class="sub" id="sub-partner">
             <div class="sub-in">
               <p class="sub-head"><strong>협약안내</strong><span>함께할 협력사를 모집합니다</span></p>
               <ul>
+                <li><a href="contact.html#partners">협약사 찾기</a></li>
                 <li><a href="contact.html#partner">협약 문의</a></li>
               </ul>
             </div>
@@ -85,7 +92,8 @@
             <div class="sub-in">
               <p class="sub-head"><strong>고객지원</strong><span>궁금한 점을 빠르게 해결하세요</span></p>
               <ul>
-                <li><a href="faq.html">자주 묻는 질문</a></li>
+                <li><a href="faq.html#faq">자주 묻는 질문</a></li>
+                <li><a href="faq.html#download">자료 다운로드</a></li>
                 <li><a href="contact.html#quote">견적 문의</a></li>
               </ul>
             </div>
@@ -103,30 +111,66 @@
     <p>㈜펜테크는 2007년 설립한 건설보수 전문 기업입니다. 고객의 주거 안정을 가장 먼저 생각합니다.</p>
   </div>
 </section>
-<nav class="lnb" aria-label="회사소개 메뉴">
+<div class="lnb">
   <div class="wrap">
-    <ul class="lnb-list">
-      <li><a class="lnb-item" href="#history">연혁</a></li>
-      <li><a class="lnb-item" href="#cert">특허·인증</a></li>
-    </ul>
+    <div class="lnb-list" role="tablist" aria-label="회사소개 분류">
+      <button class="lnb-item" type="button" role="tab" id="t-overview" aria-controls="p-overview" data-hash="overview">회사 개요</button>
+      <button class="lnb-item" type="button" role="tab" id="t-ceo" aria-controls="p-ceo" data-hash="ceo">CEO 인사말</button>
+      <button class="lnb-item" type="button" role="tab" id="t-history" aria-controls="p-history" data-hash="history">연혁</button>
+      <button class="lnb-item" type="button" role="tab" id="t-cert" aria-controls="p-cert" data-hash="cert">특허·인증</button>
+      <button class="lnb-item" type="button" role="tab" id="t-press" aria-controls="p-press" data-hash="press">언론보도</button>
+    </div>
   </div>
-</nav>
+</div>
 
+<div class="panel" role="tabpanel" id="p-overview" aria-labelledby="t-overview">
+<section class="band soft" aria-labelledby="ov-h">
+  <div class="wrap">
+    <span class="kicker">회사 개요</span>
+    <h2 id="ov-h">건설보수를 전문으로, 주거의 안전을 만들어갑니다</h2>
+    <dl class="overview">
+      <dt>회사명</dt><dd>㈜펜테크</dd>
+      <dt>대표이사</dt><dd>김진수</dd>
+      <dt>설립</dt><dd>2007년 4월</dd>
+      <dt>하는 일</dt><dd>옥상 지붕부터 외벽, 바닥, 지하 주차장까지 건물의 상태와 환경에 따라 가장 적합한 보수·방수 솔루션을 설계·적용합니다.</dd>
+      <dt>대표 공법</dt><dd>루프가드(지붕) · 월터가드(외벽) · 펜터가드(지하주차장 바닥) · 로드가드(외부 바닥) · 폴리우레아 시스템</dd>
+      <dt>본사 &amp; 기업부설연구소</dt><dd>인천광역시 서해구 보도진로73번길 10</dd>
+      <dt>제2공장</dt><dd>인천광역시 서해구 백범로810번길 27-1</dd>
+      <dt>대표번호</dt><dd><a href="tel:1599-7041">1599-7041</a></dd>
+    </dl>
+  </div>
+</section>
+<section class="band navy" aria-labelledby="esg-h">
+  <div class="wrap split">
+    <div>
+      <span class="kicker">함께 성장하는 회사</span>
+      <h2 id="esg-h">협약사와 함께, 지역과 함께</h2>
+      <p class="lead">서울, 경기, 부산, 인천 등 전국의 시공 기업이 펜테크의 협약사로 함께하고 있습니다. 2024년에는 ESG 경영을 선포하고 사단법인 '사랑의 파란우산'을 세웠습니다.</p>
+      <a class="btn white" href="contact.html#partner">협약 문의하기</a>
+    </div>
+    <img src="images/roof-busan.jpg" alt="부산 LG메트로시티 아파트 단지 지붕 시공 전경" loading="lazy">
+  </div>
+</section>
+</div>
+<div class="panel" role="tabpanel" id="p-ceo" aria-labelledby="t-ceo" hidden>
 <section class="band" aria-labelledby="ceo-h">
   <div class="wrap split" style="align-items:start">
     <div>
-      <span class="kicker">대표 인사말</span>
-      <h2 id="ceo-h">AI로 건물을 읽고,<br>기술로 내일을 지키다</h2>
+      <span class="kicker">CEO 인사말</span>
+      <h2 id="ceo-h">AI로 건물을 읽고,<br>기술로 내일을 지키다.</h2>
+      <img class="ceo-photo" src="images/ceo.jpg" alt="집무실 책상에 앉아 있는 김진수 대표이사" width="877" height="531" loading="lazy">
     </div>
-    <div>
-      <p class="lead">펜테크는 기술로 건물을 지키고, 더 안전하고 지속 가능한 도시를 만드는 것을 목표로 합니다. AI·드론 진단 기술과 보수 기술을 하나로 묶어 건물 관리의 새로운 기준을 만들어 가고 있습니다.</p>
-      <p class="lead">앞으로도 정직한 기술과 공정한 파트너십, ESG 경영을 지켜 나가겠습니다.</p>
-      <p><b>㈜펜테크 대표이사 김진수</b></p>
+    <div class="ceo-msg">
+      <p class="lead">펜테크는 ‘기술로 건물을 지키는 기업’이라는 분명한 목표 아래 더 안전하고 지속 가능한 도시를 만드는 길을 선택했습니다. 우리는 현장에서 쌓아온 경험과 진정성을 기반으로 AI·드론 기반 진단 기술과 보수 기술을 결합하여 건물 관리의 새로운 표준을 만들어가고 있습니다.</p>
+      <p class="lead">펜테크는 앞으로도 정직한 기술, 공정한 파트너십, 그리고 ESG 정신을 실천하는 건강한 혁신 기업으로 성장하겠습니다. 고객 여러분의 신뢰에 깊이 감사드리며, 펜테크는 변함없이 건물의 내일을 지키는 기업이 되겠습니다.</p>
+      <p class="lead">감사합니다.</p>
+      <p class="ceo-sign">㈜펜테크<br><b>대표이사 김진수</b></p>
     </div>
   </div>
 </section>
-
-<section class="band soft" id="history" aria-labelledby="his-h">
+</div>
+<div class="panel" role="tabpanel" id="p-history" aria-labelledby="t-history" hidden>
+<section class="band soft" aria-labelledby="his-h">
   <div class="wrap split" style="align-items:start">
     <div>
       <span class="kicker">주요 연혁</span>
@@ -145,48 +189,93 @@
     </ol>
   </div>
 </section>
-
-<section class="band" id="cert" aria-labelledby="cert-h">
+</div>
+<div class="panel" role="tabpanel" id="p-cert" aria-labelledby="t-cert" hidden>
+<section class="band" aria-labelledby="cert-h">
   <div class="wrap">
     <span class="kicker">특허 및 인증</span>
     <h2 id="cert-h">기술을 증명하는 문서</h2>
     <p class="lead">pentech.kr '특허 및 인증' 페이지에 공개된 특허증과 인증서입니다.</p>
-    <h3 style="margin-top:28px">특허</h3>
-    <ul class="certs">
-      <li><b>지붕</b>노출식 차열방수 복합공법 및 이에 의한 차열방수 복합 적층제 (국내·해외)</li>
-      <li><b>지붕</b>건물옥상면 반사차열공법 및 반사차열 적층체</li>
-      <li><b>지붕</b>습기유도로를 적용한 옥상 방수층 보수공법</li>
-      <li><b>방수</b>무기질 복합 방수공법</li>
-      <li><b>방수</b>탄성복합방수구조 및 탄성복합방수공법</li>
-      <li><b>외벽</b>건물의 외벽에 대한 보수보강 및 방수공법</li>
-      <li><b>외벽</b>건축물 외벽 시트보수공법 및 이동식 고정장치</li>
-      <li><b>도료</b>융복합형 차열방수페인트 조성물</li>
-      <li><b>방수재</b>차열 특성이 우수한 폴리우레아 도막방수재</li>
-      <li><b>바닥</b>바닥재 시공방법 및 이에 의해 시공되는 바닥재</li>
-      <li><b>바닥</b>내마모성·차열성이 우수한 미끄럼방지 포장재</li>
-      <li><b>바닥</b>콘크리트 바닥용 친환경 폴리우레탄계 도료 조성물</li>
+    <h3 class="cert-group" id="cert-patent">특허증 <span>14장 · 특허 13건 (1건은 국문·영문 특허증)</span></h3>
+    <ul class="cert-grid" aria-labelledby="cert-patent">
+      <li><a class="cert-open" href="images/cert/patent-exterior-inspection-system.png" aria-haspopup="dialog"><span class="cert-img"><img src="images/cert/patent-exterior-inspection-system.png" alt="건축물 외관 검사 시스템" width="1996" height="2828" loading="lazy"></span><span class="cert-cap">건축물 외관 검사 시스템</span></a></li>
+      <li><a class="cert-open" href="images/cert/patent-eco-polyurethane-floor-coating.png" aria-haspopup="dialog"><span class="cert-img"><img src="images/cert/patent-eco-polyurethane-floor-coating.png" alt="특허증 [라이닝 조성물을 포함하는 콘크리트 바닥용 친환경 폴리우레탄계 도료 조성물]" width="595" height="842" loading="lazy"></span><span class="cert-cap"><b>바닥</b>특허증 [라이닝 조성물을 포함하는 콘크리트 바닥용 친환경 폴리우레탄계 도료 조성물]</span></a></li>
+      <li><a class="cert-open" href="images/cert/patent-heat-shield-waterproof-paint.png" aria-haspopup="dialog"><span class="cert-img"><img src="images/cert/patent-heat-shield-waterproof-paint.png" alt="특허증 [융복합형 차열방수페인트 조성물]" width="595" height="842" loading="lazy"></span><span class="cert-cap"><b>도료</b>특허증 [융복합형 차열방수페인트 조성물]</span></a></li>
+      <li><a class="cert-open" href="images/cert/patent-anti-slip-pavement.png" aria-haspopup="dialog"><span class="cert-img"><img src="images/cert/patent-anti-slip-pavement.png" alt="특허증 [내마모성 및 차열성이 우수한 미끄럼방지 포장재 및 이의 제조 방법]" width="595" height="842" loading="lazy"></span><span class="cert-cap"><b>바닥</b>특허증 [내마모성 및 차열성이 우수한 미끄럼방지 포장재 및 이의 제조 방법]</span></a></li>
+      <li><a class="cert-open" href="images/cert/patent-elastic-composite-waterproofing.png" aria-haspopup="dialog"><span class="cert-img"><img src="images/cert/patent-elastic-composite-waterproofing.png" alt="특허증 [탄성복합방수구조 및 이를 시공하기 위한 탄성복합방수공법]" width="595" height="842" loading="lazy"></span><span class="cert-cap"><b>방수</b>특허증 [탄성복합방수구조 및 이를 시공하기 위한 탄성복합방수공법]</span></a></li>
+      <li><a class="cert-open" href="images/cert/patent-exterior-wall-repair-waterproofing.png" aria-haspopup="dialog"><span class="cert-img"><img src="images/cert/patent-exterior-wall-repair-waterproofing.png" alt="특허증 [건물의 외벽에 대한 보수보강 및 방수공법]" width="595" height="842" loading="lazy"></span><span class="cert-cap"><b>외벽</b>특허증 [건물의 외벽에 대한 보수보강 및 방수공법]</span></a></li>
+      <li><a class="cert-open" href="images/cert/patent-polyurea-waterproof-coating.png" aria-haspopup="dialog"><span class="cert-img"><img src="images/cert/patent-polyurea-waterproof-coating.png" alt="특허증 [차열 특성이 우수한 폴리우레아 도막방수재 및 이의 제조 방법]" width="595" height="842" loading="lazy"></span><span class="cert-cap"><b>방수재</b>특허증 [차열 특성이 우수한 폴리우레아 도막방수재 및 이의 제조 방법]</span></a></li>
+      <li><a class="cert-open" href="images/cert/patent-rooftop-reflective-heat-shield.png" aria-haspopup="dialog"><span class="cert-img"><img src="images/cert/patent-rooftop-reflective-heat-shield.png" alt="특허증 [건물옥상면 반사차열공법 및 상기 공법에 의한 반사차열 적층체]" width="595" height="842" loading="lazy"></span><span class="cert-cap"><b>지붕</b>특허증 [건물옥상면 반사차열공법 및 상기 공법에 의한 반사차열 적층체]</span></a></li>
+      <li><a class="cert-open" href="images/cert/patent-floor-construction-method.png" aria-haspopup="dialog"><span class="cert-img"><img src="images/cert/patent-floor-construction-method.png" alt="특허증 [바닥재 시공방법 및 이에 의해 시공되는 바닥재]" width="595" height="842" loading="lazy"></span><span class="cert-cap"><b>바닥</b>특허증 [바닥재 시공방법 및 이에 의해 시공되는 바닥재]</span></a></li>
+      <li><a class="cert-open" href="images/cert/patent-exterior-wall-sheet-repair.png" aria-haspopup="dialog"><span class="cert-img"><img src="images/cert/patent-exterior-wall-sheet-repair.png" alt="특허증 [건축물 외벽 시트보수공법 및 이를 위한 이동식 고정장치]" width="596" height="842" loading="lazy"></span><span class="cert-cap"><b>외벽</b>특허증 [건축물 외벽 시트보수공법 및 이를 위한 이동식 고정장치]</span></a></li>
+      <li><a class="cert-open" href="images/cert/patent-inorganic-composite-waterproofing.png" aria-haspopup="dialog"><span class="cert-img"><img src="images/cert/patent-inorganic-composite-waterproofing.png" alt="특허증 [무기질 복합 방수공법]" width="594" height="841" loading="lazy"></span><span class="cert-cap"><b>방수</b>특허증 [무기질 복합 방수공법]</span></a></li>
+      <li><a class="cert-open" href="images/cert/patent-rooftop-moisture-channel-repair.png" aria-haspopup="dialog"><span class="cert-img"><img src="images/cert/patent-rooftop-moisture-channel-repair.png" alt="특허증 [습기유도로를 적용한 옥상 방수층 보수공법]" width="595" height="842" loading="lazy"></span><span class="cert-cap"><b>지붕</b>특허증 [습기유도로를 적용한 옥상 방수층 보수공법]</span></a></li>
+      <li><a class="cert-open" href="images/cert/patent-exposed-heat-shield-waterproofing-overseas.png" aria-haspopup="dialog"><span class="cert-img"><img src="images/cert/patent-exposed-heat-shield-waterproofing-overseas.png" alt="특허증(해외) [노출식 차열방수 복합공법 및 이에 의한 차열방수 복합 적층제]" width="595" height="842" loading="lazy"></span><span class="cert-cap"><b>지붕</b>특허증(해외) [노출식 차열방수 복합공법 및 이에 의한 차열방수 복합 적층제]</span></a></li>
+      <li><a class="cert-open" href="images/cert/patent-exposed-heat-shield-waterproofing.png" aria-haspopup="dialog"><span class="cert-img"><img src="images/cert/patent-exposed-heat-shield-waterproofing.png" alt="특허증 [노출식 차열방수 복합공법 및 이에 의한 차열방수 복합 적층제]" width="500" height="705" loading="lazy"></span><span class="cert-cap"><b>지붕</b>특허증 [노출식 차열방수 복합공법 및 이에 의한 차열방수 복합 적층제]</span></a></li>
     </ul>
-    <h3 style="margin-top:28px">인증·상표</h3>
-    <ul class="certs">
-      <li><b>환경표지 인증</b>폴리우레아</li>
-      <li><b>환경표지 인증</b>루프가드 프리미엄</li>
-      <li><b>환경표지 인증</b>도막형바닥재</li>
-      <li><b>상표</b>로드가드, 펜터가드 상표등록 / Mr. ROOF 베트남 상표권</li>
+    <h3 class="cert-group" id="cert-eco">환경표지 인증 <span>3건</span></h3>
+    <ul class="cert-grid" aria-labelledby="cert-eco">
+      <li><a class="cert-open" href="images/cert/eco-label-polyurea.png" aria-haspopup="dialog"><span class="cert-img"><img src="images/cert/eco-label-polyurea.png" alt="환경표지 인증서 (폴리우레아)" width="595" height="842" loading="lazy"></span><span class="cert-cap">환경표지 인증서 (폴리우레아)</span></a></li>
+      <li><a class="cert-open" href="images/cert/eco-label-roofguard-premium.png" aria-haspopup="dialog"><span class="cert-img"><img src="images/cert/eco-label-roofguard-premium.png" alt="환경표지 인증서 (루프가드 프리미엄)" width="595" height="842" loading="lazy"></span><span class="cert-cap">환경표지 인증서 (루프가드 프리미엄)</span></a></li>
+      <li><a class="cert-open" href="images/cert/eco-label-floor-coating.png" aria-haspopup="dialog"><span class="cert-img"><img src="images/cert/eco-label-floor-coating.png" alt="환경표지 인증서 (도막형바닥재)" width="595" height="842" loading="lazy"></span><span class="cert-cap">환경표지 인증서 (도막형바닥재)</span></a></li>
+    </ul>
+    <h3 class="cert-group" id="cert-tm">상표등록 <span>4건</span></h3>
+    <ul class="cert-grid" aria-labelledby="cert-tm">
+      <li><a class="cert-open" href="images/cert/trademark-mr-roof-vietnam.png" aria-haspopup="dialog"><span class="cert-img"><img src="images/cert/trademark-mr-roof-vietnam.png" alt="Mr. ROOF 베트남 상표권 등록 확정" width="1134" height="588" loading="lazy"></span><span class="cert-cap">Mr. ROOF 베트남 상표권 등록 확정</span></a></li>
+      <li><a class="cert-open" href="images/cert/trademark-roadguard-class02.png" aria-haspopup="dialog"><span class="cert-img"><img src="images/cert/trademark-roadguard-class02.png" alt="상표등록증[로드가드_제02류 내약품도료등 10건_제40-2398251호]" width="595" height="842" loading="lazy"></span><span class="cert-cap">상표등록증[로드가드_제02류 내약품도료등 10건_제40-2398251호]</span></a></li>
+      <li><a class="cert-open" href="images/cert/trademark-penterguard-class19.png" aria-haspopup="dialog"><span class="cert-img"><img src="images/cert/trademark-penterguard-class19.png" alt="상표등록증[펜터가드_제19류 건축용 발수재료등 10건_제40-2346323호]" width="595" height="842" loading="lazy"></span><span class="cert-cap">상표등록증[펜터가드_제19류 건축용 발수재료등 10건_제40-2346323호]</span></a></li>
+      <li><a class="cert-open" href="images/cert/trademark-penterguard-class02.png" aria-haspopup="dialog"><span class="cert-img"><img src="images/cert/trademark-penterguard-class02.png" alt="상표등록증[펜터가드_제02류 건축용 도료등 10건_제40-2346322호]" width="595" height="842" loading="lazy"></span><span class="cert-cap">상표등록증[펜터가드_제02류 건축용 도료등 10건_제40-2346322호]</span></a></li>
+    </ul>
+    <p class="src-note">자료 출처: <a href="https://www.pentech.kr/kor/technology/cert.html" target="_blank" rel="noopener">pentech.kr 특허 및 인증</a></p>
+  </div>
+</section>
+<dialog class="lightbox" id="cert-view" aria-labelledby="cert-view-cap">
+  <button type="button" class="lightbox-close" aria-label="닫기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <figure><img alt=""><figcaption id="cert-view-cap"></figcaption></figure>
+</dialog>
+</div>
+<div class="panel" role="tabpanel" id="p-press" aria-labelledby="t-press" hidden>
+<section class="band" aria-labelledby="press-h">
+  <div class="wrap" style="max-width:980px">
+    <span class="kicker">언론보도</span>
+    <h2 id="press-h">언론에 소개된 펜테크</h2>
+    <ul class="press">
+      <li><time datetime="2026-12-02">2026.12.02</time><a href="https://www.aptn.co.kr/news/articleView.html?idxno=113416" target="_blank" rel="noopener">[아파트관리신문] AI·드론 외벽 진단 기술 무료로 체험한다</a></li>
+      <li><time datetime="2026-12-02">2026.12.02</time><a href="https://v.daum.net/v/20261202170933896" target="_blank" rel="noopener">[머니투데이] 펜테크·넥스비전랩, 건물 외벽 유지관리 플랫폼 '에어레카' 특허 3건 확보</a></li>
+      <li><time datetime="2026-11-25">2026.11.25</time><a href="https://www.hapt.co.kr/news/articleView.html?idxno=170086" target="_blank" rel="noopener">[한국아파트신문] 펜테크, AI 외벽 유지관리 플랫폼 에어레카 3.0 출범</a></li>
+      <li><time datetime="2026-11-24">2026.11.24</time><a href="https://www.aptn.co.kr/news/articleView.html?idxno=113356" target="_blank" rel="noopener">[아파트관리신문] 아파트 외벽 공사는 AI로 빠르고 정확하게, 에어레카 공식 출범</a></li>
+      <li><time datetime="2026-11-23">2026.11.23</time><a href="https://v.daum.net/v/20261123171322809" target="_blank" rel="noopener">[머니투데이] 펜테크, AI 건축물 유지관리 플랫폼 '에어레카 3.0' 출범</a></li>
+      <li><time datetime="2026-11-03">2026.11.03</time><a href="https://www.hapt.co.kr/news/articleView.html?idxno=169874" target="_blank" rel="noopener">[한국아파트신문] 펜테크, 킨텍스･코엑스 전시회 동시 참가</a></li>
+      <li><time datetime="2026-10-28">2026.10.28</time><a href="https://www.pentech.kr/kor/news/detail.html?id=407" target="_blank" rel="noopener">[아파트관리신문] 공사 견적 비교부터 에너지 분석까지…공동주택관리산업전서 눈길</a></li>
+      <li><time datetime="2026-10-28">2026.10.28</time><a href="https://www.pentech.kr/kor/news/detail.html?id=405" target="_blank" rel="noopener">[아파트관리신문] 펜테크, 드론·AI 활용한 아파트 외벽 진단 기술 선보여</a></li>
+      <li><time datetime="2026-10-27">2026.10.27</time><a href="https://www.pentech.kr/kor/news/detail.html?id=404" target="_blank" rel="noopener">[머니투데이] 펜테크, 킨텍스·코엑스 동시 참가… AI 외벽진단·방수 기술로 시장 공략</a></li>
+      <li><time datetime="2026-10-19">2026.10.19</time><a href="https://www.pckworld.com/article.php?aid=11251990027" target="_blank" rel="noopener">[한국기독공보] 김진수 대표이사 '에어레카' 출범</a></li>
+      <li><time datetime="2026-10-06">2026.10.06</time><a href="https://www.pentech.kr/kor/news/detail.html?id=406" target="_blank" rel="noopener">[아파트관리신문] 펜테크, 2026 대한민국 산업대상 수상</a></li>
+      <li><time datetime="2026-09-15">2026.09.15</time><a href="https://www.pentech.kr/kor/news/detail.html?id=414" target="_blank" rel="noopener">[머니투데이] '2026 대한민국 AI 산업 대상' 수상</a></li>
+      <li><time datetime="2026-09-02">2026.09.02</time><a href="https://www.hapt.co.kr/news/articleView.html?idxno=169405" target="_blank" rel="noopener">[한국아파트신문] "AI로 공동주택 유지관리 서비스 확대･관리 선진화 이끈다"</a></li>
+      <li><time datetime="2026-08-26">2026.08.26</time><a href="https://www.aptn.co.kr/news/articleView.html?idxno=112723" target="_blank" rel="noopener">[아파트관리신문] AI드론이 균열 잡아낸다… 에어레카 첫 실증</a></li>
+      <li><time datetime="2026-08-24">2026.08.24</time><a href="https://www.pentech.kr/kor/news/detail.html?id=408" target="_blank" rel="noopener">[아파트관리신문] 펜테크·한국주택관리협회, 관리 선진화·산업화 MOU 체결</a></li>
+      <li><time datetime="2026-08-21">2026.08.21</time><a href="https://www.pentech.kr/kor/news/detail.html?id=409" target="_blank" rel="noopener">[국토일보] 한국주택관리협회·㈜펜테크, 공동주택·집합건물 관리산업 선진화 ‘맞손’</a></li>
+      <li><time datetime="2026-08-18">2026.08.18</time><a href="https://www.aptn.co.kr/news/articleView.html?idxno=112665" target="_blank" rel="noopener">[아파트관리신문] 눈으로 못 찾는 균열, 드론·AI가 잡는다</a></li>
+      <li><time datetime="2026-08-18">2026.08.18</time><a href="https://www.pentech.kr/kor/news/detail.html?id=410" target="_blank" rel="noopener">[한국아파트신문] 펜테크, 코엑스 코리아빌드위크 전시회 참가</a></li>
+      <li><time datetime="2026-08-11">2026.08.11</time><a href="https://www.pentech.kr/kor/news/detail.html?id=411" target="_blank" rel="noopener">[머니투데이] 펜테크, 코리아빌드위크 참가…"데이터 기반 건물 유지관리 플랫폼 및 AI 서비스로 '도약'"</a></li>
+      <li><time datetime="2026-08-05">2026.08.05</time><a href="https://www.hapt.co.kr/news/articleView.html?idxno=169176" target="_blank" rel="noopener">[한국아파트신문] AI가 아파트 외벽 균열 읽는다…'에어레카' 특허</a></li>
+      <li><time datetime="2026-07-23">2026.07.23</time><a href="https://www.pentech.kr/kor/news/detail.html?id=412" target="_blank" rel="noopener">[머니투데이] 펜테크, AI 기반 외벽 진단 플랫폼 '에어레카' 핵심 특허 등록</a></li>
+      <li><time datetime="2026-07-22">2026.07.22</time><a href="https://www.pckworld.com/article.php?aid=11160637787" target="_blank" rel="noopener">[한국기독공보] AI 기술로 교회 건축물 안전 지킨다</a></li>
+      <li><time datetime="2026-07-16">2026.07.16</time><a href="https://www.pentech.kr/kor/news/detail.html?id=413" target="_blank" rel="noopener">[아파트관리신문] 공동주택도 드론이 대세... 펜테크 에어레카 핵심 특허 등록</a></li>
+      <li><time datetime="2026-04-23">2026.04.23</time><a href="https://www.aptn.co.kr/news/articleView.html?idxno=111769" target="_blank" rel="noopener">[아파트관리신문] 펜테크, '에어레카(AIREKA)'로 외벽 관리의 새로운 기준 제시</a></li>
+      <li><time datetime="2026-04-21">2026.04.21</time><a href="https://www.hapt.co.kr/news/articleView.html?idxno=168247" target="_blank" rel="noopener">[한국아파트신문] 펜테크, 부산 벡스코 박람회서 '에어레카(AIREKA)' 공개</a></li>
+      <li><time datetime="2026-01-25">2026.01.25</time><a href="https://www.pentech.kr/kor/news/detail.html?id=25" target="_blank" rel="noopener">AI로 아파트 외벽 누수·균열 즉시 진단… 펜테크, ‘AIREKA’ 공식 출시</a></li>
+      <li><time datetime="2025-12-11">2025.12.11</time><a href="https://mbn.co.kr/pages/news/newsView.php?news_seq_no=5161320&amp;rel=reldaum" target="_blank" rel="noopener">[MBN] 펜테크, 22회 신성장 경영대상 매경미디어그룹 회장상 수상</a></li>
+      <li><time datetime="2025-12-10">2025.12.10</time><a href="https://www.hapt.co.kr/news/articleView.html?idxno=167103" target="_blank" rel="noopener">[한국아파트신문] 펜테크, 외벽 균열 진단 솔루션 '에어레카' 공개</a></li>
+      <li><time datetime="2025-12-03">2025.12.03</time><a href="https://www.aptn.co.kr/news/articleView.html?idxno=110685" target="_blank" rel="noopener">[아파트관리신문] 아파트 외벽 진단 기술 혁신 ... 펜테크 '에어레카' 공개</a></li>
+      <li><time datetime="2025-12-02">2025.12.02</time><a href="https://mbn.co.kr/pages/news/newsView.php?news_seq_no=5159022&amp;rel=reldaum" target="_blank" rel="noopener">[MBN] 펜테크, AI 외벽 균열 진단 시스템 '에어레카' 선 봬</a></li>
+      <li><time datetime="2025-11-10">2025.11.10</time><a href="https://www.hapt.co.kr/news/articleView.html?idxno=166779" target="_blank" rel="noopener">[한국아파트신문] 펜테크 "지하주차장 바닥재 '펜터가드' 핵심기술 특허 획득"</a></li>
+      <li><time datetime="2025-09-25">2025.09.25</time><a href="https://www.aptn.co.kr/news/articleView.html?idxno=110194" target="_blank" rel="noopener">[아파트관리신문] 펜테크, 베트남 업체와 MOU…동남아 진출 신호탄</a></li>
     </ul>
   </div>
 </section>
-
-<section class="band navy" aria-labelledby="esg-h">
-  <div class="wrap split">
-    <div>
-      <span class="kicker">함께 성장하는 회사</span>
-      <h2 id="esg-h">협약사와 함께, 지역과 함께</h2>
-      <p class="lead">서울, 경기, 부산, 인천 등 전국의 시공 기업이 펜테크의 협약사로 함께하고 있습니다. 2024년에는 ESG 경영을 선포하고 사단법인 '사랑의 파란우산'을 세웠습니다.</p>
-      <a class="btn white" href="contact.html#partner">협약 문의하기</a>
-    </div>
-    <img src="images/roof-busan.jpg" alt="부산 LG메트로시티 아파트 단지 지붕 시공 전경" loading="lazy">
-  </div>
-</section>
+</div>
 
 </main>
 <section class="cta">
@@ -216,6 +305,9 @@
       <div class="fm-col">
         <h2 class="fm-h"><a class="fm-link" href="cases.html">시공사례</a><button type="button" class="fm-btn" aria-expanded="false" aria-controls="fm-cases">시공사례</button></h2>
         <ul class="fm-list" id="fm-cases">
+          <li><a href="cases.html#roof">지붕</a></li>
+          <li><a href="cases.html#wall">외벽</a></li>
+          <li><a href="cases.html#floor">바닥</a></li>
           <li><a href="cases.html#airreka">에어레카 진단</a></li>
           <li><a href="cases.html#tv">영상</a></li>
         </ul>
@@ -223,20 +315,25 @@
       <div class="fm-col">
         <h2 class="fm-h"><a class="fm-link" href="about.html">회사소개</a><button type="button" class="fm-btn" aria-expanded="false" aria-controls="fm-about">회사소개</button></h2>
         <ul class="fm-list" id="fm-about">
+          <li><a href="about.html#overview">회사 개요</a></li>
+          <li><a href="about.html#ceo">CEO 인사말</a></li>
           <li><a href="about.html#history">연혁</a></li>
           <li><a href="about.html#cert">특허·인증</a></li>
+          <li><a href="about.html#press">언론보도</a></li>
         </ul>
       </div>
       <div class="fm-col">
-        <h2 class="fm-h"><a class="fm-link" href="contact.html#partner">협약안내</a><button type="button" class="fm-btn" aria-expanded="false" aria-controls="fm-partner">협약안내</button></h2>
+        <h2 class="fm-h"><a class="fm-link" href="contact.html#partners">협약안내</a><button type="button" class="fm-btn" aria-expanded="false" aria-controls="fm-partner">협약안내</button></h2>
         <ul class="fm-list" id="fm-partner">
+          <li><a href="contact.html#partners">협약사 찾기</a></li>
           <li><a href="contact.html#partner">협약 문의</a></li>
         </ul>
       </div>
       <div class="fm-col">
         <h2 class="fm-h"><a class="fm-link" href="faq.html">고객지원</a><button type="button" class="fm-btn" aria-expanded="false" aria-controls="fm-support">고객지원</button></h2>
         <ul class="fm-list" id="fm-support">
-          <li><a href="faq.html">자주 묻는 질문</a></li>
+          <li><a href="faq.html#faq">자주 묻는 질문</a></li>
+          <li><a href="faq.html#download">자료 다운로드</a></li>
           <li><a href="contact.html#quote">견적 문의</a></li>
         </ul>
       </div>
