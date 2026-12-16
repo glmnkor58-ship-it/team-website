@@ -11,6 +11,26 @@
   const strip = $('#event-strip');
   if (strip) $('.x', strip).addEventListener('click', () => { strip.hidden = true; });
 
+  // 메인 첫 화면 행사 팝업: 닫기 전에는 뒤 화면을 누를 수 없음. '오늘 하루 보지 않기'는 오늘 날짜를 기억함
+  const promo = $('#promo');
+  if (promo && promo.showModal) {
+    const KEY = 'pentech-promo-hide';
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    let hidden = false;
+    try { hidden = localStorage.getItem(KEY) === today; } catch (err) {}
+    if (!hidden) {
+      promo.showModal();
+      promo.focus();   // 처음엔 팝업 전체에 초점 (Tab을 누르면 신청하기 버튼부터)
+      $('.promo-close', promo).addEventListener('click', () => promo.close());
+      promo.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); promo.close(); } });   // Esc도 닫기 (바깥을 눌러서는 안 닫힘)
+      $('.promo-today', promo).addEventListener('click', () => {
+        try { localStorage.setItem(KEY, today); } catch (err) {}
+        promo.close();
+      });
+    }
+  }
+
   // 스크롤해서 화면에 들어오면 부드럽게 나타나기
   const reveals = $$('.reveal');
   if (reveals.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -211,6 +231,7 @@
       big.alt = img.alt;
       cap.textContent = img.alt;
       from = a;
+      a.focus({ preventScroll: true });   // 닫으면 브라우저가 이 사진으로 초점을 돌려줌
       view.showModal();
       $('.lightbox-close', view).focus();
     }));
