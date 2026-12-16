@@ -1,6 +1,6 @@
 /* ㈜펜테크 리뉴얼 사이트 - 공통 스크립트
    0) 행사 띠 닫기, 첫 화면 전환 효과, 스크롤하면 나타나는 효과
-   1) 모바일 메뉴  2) 공법 탭 전환  3) 자주 묻는 질문 검색·열고 닫기
+   1) 상단 메뉴·펼침 메뉴  2) 공법 탭 전환  3) 자주 묻는 질문 검색·열고 닫기
    4) 옥상남TV 영상 문제별 분류  5) 문의 폼 입력 확인 (서버 전송 없음) */
 {
   const $ = (s, el = document) => el.querySelector(s);
@@ -49,14 +49,73 @@
     find.addEventListener('focusin', () => { if (!hero.classList.contains('step2')) goFind(); });
   }
 
-  /* 1) 모바일 메뉴 */
+  /* 1) 상단 메뉴 - ☰ 메뉴 열고 닫기 + 대분류별 펼침 메뉴 (마우스·터치·키보드) */
   const menuBtn = $('.menu-btn');
   const gnb = $('.gnb');
+  const subItems = $$('.gnb .has-sub');
+  const setSub = (li, open) => {
+    li.classList.toggle('open', open);
+    $('.sub-btn', li).setAttribute('aria-expanded', open);
+  };
+  const closeSubs = (except) => subItems.forEach((li) => { if (li !== except) setSub(li, false); });
+  const setMenu = (open) => {
+    if (!menuBtn || !gnb) return;
+    gnb.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    menuBtn.textContent = open ? '✕' : '☰';
+    if (!open) closeSubs();
+  };
   if (menuBtn && gnb) {
-    menuBtn.addEventListener('click', () => {
-      const open = gnb.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', open);
-      menuBtn.textContent = open ? '✕' : '☰';
+    menuBtn.addEventListener('click', () => setMenu(!gnb.classList.contains('open')));
+  }
+  subItems.forEach((li) => {
+    const btn = $('.sub-btn', li);
+    const links = $$('.sub a', li);
+    // 화살표 버튼: 누르면 열고 닫기 (다른 대분류는 닫음)
+    btn.addEventListener('click', () => {
+      const open = !li.classList.contains('open');
+      closeSubs(li);
+      setSub(li, open);
+    });
+    li.addEventListener('keydown', (e) => {
+      // Esc: 펼침 메뉴를 닫고 화살표 버튼으로 돌아감
+      if (e.key === 'Escape' && li.classList.contains('open')) {
+        e.preventDefault();
+        e.stopPropagation();
+        setSub(li, false);
+        btn.focus();
+        return;
+      }
+      // 화살표 버튼에서 ↓: 열고 첫 항목으로 / 하위 항목에서 ↑↓: 위아래 이동
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      const i = links.indexOf(document.activeElement);
+      if (document.activeElement === btn && e.key === 'ArrowDown') {
+        e.preventDefault();
+        closeSubs(li);
+        setSub(li, true);
+        links[0].focus();
+      } else if (i >= 0) {
+        e.preventDefault();
+        links[(i + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length].focus();
+      }
+    });
+    // 키보드로 이 대분류 밖으로 나가면 닫기
+    li.addEventListener('focusout', (e) => { if (e.relatedTarget && !li.contains(e.relatedTarget)) setSub(li, false); });
+    // 마우스를 다른 대분류에 올리면 버튼으로 열어 둔 메뉴는 닫기
+    li.addEventListener('mouseenter', () => closeSubs(li));
+  });
+  // 메뉴 바깥을 누르면 펼침 메뉴 닫기
+  document.addEventListener('click', (e) => { if (!e.target.closest('.gnb .has-sub')) closeSubs(); });
+  if (gnb) {
+    // 메뉴에서 항목을 고르면 닫기 (같은 쪽 안의 탭·구역으로 갈 때 메뉴가 화면을 가리지 않게)
+    gnb.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+    // ☰ 메뉴가 열려 있을 때 Esc: 메뉴를 닫고 ☰ 버튼으로 돌아감
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !gnb.classList.contains('open')) return;
+      if (!gnb.contains(document.activeElement) && document.activeElement !== menuBtn) return;
+      setMenu(false);
+      menuBtn.focus();
     });
   }
 

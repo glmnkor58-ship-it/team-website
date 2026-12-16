@@ -24,8 +24,76 @@
   <div class="wrap">
     <a class="logo" href="index.html"><img src="images/logo.png" alt="㈜펜테크 Paint Technology" width="152" height="40"></a>
     <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb">☰</button>
-    <nav class="gnb" id="gnb" aria-label="주 메뉴"><a href="tech.html">공법 소개</a><a href="cases.html">시공 사례·영상</a><a href="about.html">회사 소개</a><a href="faq.html" aria-current=page>자주 묻는 질문</a></nav>
-    <a class="btn main" href="contact.html">상담·견적 문의</a>
+    <nav class="gnb" id="gnb" aria-label="주 메뉴">
+      <ul class="gnb-list">
+        <li class="has-sub">
+          <a href="tech.html">공법소개</a>
+          <button type="button" class="sub-btn" aria-expanded="false" aria-controls="sub-tech" aria-label="공법소개 하위 메뉴"></button>
+          <div class="sub" id="sub-tech">
+            <div class="sub-in">
+              <p class="sub-head"><strong>공법소개</strong><span>건물 부위에 맞는 방수 · 보수 공법</span></p>
+              <ul>
+                <li><a href="tech.html#roof">지붕</a></li>
+                <li><a href="tech.html#wall">외벽</a></li>
+                <li><a href="tech.html#floor">바닥</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="has-sub">
+          <a href="cases.html">시공사례</a>
+          <button type="button" class="sub-btn" aria-expanded="false" aria-controls="sub-cases" aria-label="시공사례 하위 메뉴"></button>
+          <div class="sub" id="sub-cases">
+            <div class="sub-in">
+              <p class="sub-head"><strong>시공사례</strong><span>실제 현장으로 확인하세요</span></p>
+              <ul>
+                <li><a href="cases.html#airreka">에어레카 진단</a></li>
+                <li><a href="cases.html#tv">영상</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="has-sub">
+          <a href="about.html">회사소개</a>
+          <button type="button" class="sub-btn" aria-expanded="false" aria-controls="sub-about" aria-label="회사소개 하위 메뉴"></button>
+          <div class="sub" id="sub-about">
+            <div class="sub-in">
+              <p class="sub-head"><strong>회사소개</strong><span>믿고 맡길 수 있는 근거</span></p>
+              <ul>
+                <li><a href="about.html#history">연혁</a></li>
+                <li><a href="about.html#cert">특허·인증</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="has-sub">
+          <a href="contact.html#partner">협약안내</a>
+          <button type="button" class="sub-btn" aria-expanded="false" aria-controls="sub-partner" aria-label="협약안내 하위 메뉴"></button>
+          <div class="sub" id="sub-partner">
+            <div class="sub-in">
+              <p class="sub-head"><strong>협약안내</strong><span>함께할 협력사를 모집합니다</span></p>
+              <ul>
+                <li><a href="contact.html#partner">협약 문의</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="has-sub">
+          <a href="faq.html" aria-current="page">고객지원</a>
+          <button type="button" class="sub-btn" aria-expanded="false" aria-controls="sub-support" aria-label="고객지원 하위 메뉴"></button>
+          <div class="sub" id="sub-support">
+            <div class="sub-in">
+              <p class="sub-head"><strong>고객지원</strong><span>궁금한 점을 빠르게 해결하세요</span></p>
+              <ul>
+                <li><a href="faq.html">자주 묻는 질문</a></li>
+                <li><a href="contact.html#quote">견적 문의</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+    <a class="btn main" href="contact.html">견적·상담 문의</a>
   </div>
 </header>
 <main>
