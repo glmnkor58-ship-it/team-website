@@ -269,8 +269,40 @@ td.ok{color:var(--ok);font-weight:700}
 .foot dd{margin:0}
 .foot .sns{display:flex;flex-direction:column;gap:8px}
 .foot .sns a{font-weight:700;color:var(--navy)}
+/* SNS 아이콘 (네이버 블로그 N · 유튜브) - 평소엔 회색 글리프, 마우스를 올리면 각 서비스 색 */
+.foot .sns-icons{display:flex;gap:6px;margin-left:-12px}
+.foot .sns-icons a{display:grid;place-items:center;width:44px;height:44px;border-radius:8px;color:#767676;transition:color .2s}
+.foot .sns-blog svg{width:22px;height:22px}
+.foot .sns-yt svg{width:32px;height:32px}
+.foot .sns-blog:hover{color:#03a94f}
+.foot .sns-yt:hover{color:#c4302b}
 .foot .copy{grid-column:1/-1;font-size:14px;border-top:1px solid var(--line);padding-top:16px}
 @media(max-width:860px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* 하단 메뉴 - 상단 메뉴와 같은 대분류·순서. 큰 화면은 5칸, 휴대폰은 대분류만 보이고 눌러서 열기 */
+.foot-menu{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.fm-h{margin:0 0 10px;font-size:18px;font-weight:800;letter-spacing:0;line-height:1.4}
+.fm-link{color:var(--navy);text-decoration:none}
+.fm-link:hover{text-decoration:underline}
+.fm-btn{display:none}
+.fm-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fm-list a{color:var(--sub);text-decoration:none}
+.fm-list a:hover{color:var(--navy);text-decoration:underline}
+@media(max-width:860px){
+  .foot-menu{grid-template-columns:minmax(0,1fr);gap:16px}
+  /* 스크립트가 켜졌을 때만 접음 (꺼져 있으면 목록이 모두 보임) */
+  .foot-menu.js{gap:0;padding-bottom:0;border-bottom:0}
+  .foot-menu.js .fm-col{border-bottom:1px solid var(--line)}
+  .foot-menu.js .fm-col:first-child{border-top:1px solid var(--line)}
+  .foot-menu.js .fm-h{margin:0}
+  .foot-menu.js .fm-link{display:none}
+  .foot-menu.js .fm-btn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:0 4px;background:none;border:0;font:inherit;font-size:18px;font-weight:800;color:var(--navy);text-align:left;cursor:pointer}
+  .foot-menu.js .fm-btn::after{content:"";width:8px;height:8px;margin-right:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+  .foot-menu.js .fm-btn[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}
+  .foot-menu.js .fm-list{display:none;gap:0;padding:0 4px 12px 16px}
+  .foot-menu.js .fm-col.open .fm-list{display:grid}
+  .foot-menu.js .fm-list a{display:block;padding:10px 0}
+}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
@@ -353,6 +385,23 @@ td.ok{color:var(--ok);font-weight:700}
 /* 공법 탭 3개 */
 .tabs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:620px){.tabs.three{grid-template-columns:minmax(0,1fr)}}
+
+/* 하위 메뉴 줄 - 제목 배너 아래에서 대분류의 하위 항목을 고름 (고른 항목은 파란 글자 + 밑줄) */
+.lnb{background:#fff;border-bottom:1px solid var(--line)}
+.lnb .wrap{overflow-x:auto;scrollbar-width:none}
+.lnb .wrap::-webkit-scrollbar{display:none}
+.lnb-list{display:flex;gap:clamp(4px,3vw,40px);width:max-content;margin:0 auto;padding:0;list-style:none}
+.lnb-list li{display:flex}
+.lnb-item{position:relative;display:flex;align-items:center;min-height:72px;padding:0 clamp(12px,1.6vw,24px);background:none;border:0;font:inherit;font-size:clamp(18px,1.6vw,21px);font-weight:500;color:var(--sub);text-decoration:none;white-space:nowrap;cursor:pointer}
+.lnb-item:hover{color:var(--ink)}
+.lnb-item:focus-visible{outline-offset:-3px}
+.lnb-item::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent}
+.lnb-item[aria-selected=true],.lnb-item[aria-current]{color:var(--blue);font-weight:700}
+.lnb-item[aria-selected=true]::after,.lnb-item[aria-current]::after{background:var(--blue)}
+.lnb-item small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} /* 보조 설명은 화면낭독기에만 */
+/* 문의 쪽: 제목 배너가 없어 제목 아래 원래 자리에서 같은 모양 */
+.lnb-inline{width:auto;margin:0 0 32px;border-bottom:1px solid var(--line)}
+@media(max-width:620px){.lnb-item{min-height:56px}}
 
 /* 문의 페이지: 양식이 바로 보이게 */
 .ask-band{padding-top:clamp(32px,5vw,56px)}

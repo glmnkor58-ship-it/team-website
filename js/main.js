@@ -1,6 +1,6 @@
 /* ㈜펜테크 리뉴얼 사이트 - 공통 스크립트
    0) 행사 띠 닫기, 첫 화면 전환 효과, 스크롤하면 나타나는 효과
-   1) 상단 메뉴·펼침 메뉴  2) 공법 탭 전환  3) 자주 묻는 질문 검색·열고 닫기
+   1) 상단 메뉴·펼침 메뉴, 하단 메뉴 열고 닫기  2) 탭 전환·하위 메뉴 줄  3) 자주 묻는 질문 검색·열고 닫기
    4) 옥상남TV 영상 문제별 분류  5) 문의 폼 입력 확인 (서버 전송 없음) */
 {
   const $ = (s, el = document) => el.querySelector(s);
@@ -119,6 +119,18 @@
     });
   }
 
+  /* 1-2) 하단 메뉴 - 휴대폰에서는 대분류만 보이고, 누르면 그 아래 목록이 열리고 닫힘
+     (.js가 붙어야 접히므로 스크립트가 꺼져 있으면 목록이 모두 보임) */
+  const footMenu = $('.foot-menu');
+  if (footMenu) {
+    footMenu.classList.add('js');
+    $$('.fm-btn', footMenu).forEach((b) => b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', open);
+      b.closest('.fm-col').classList.toggle('open', open);
+    }));
+  }
+
   /* 2) 탭 전환 (공법 소개, 문의 유형) - 주소의 #이름으로 바로 열 수 있음 */
   $$('[role=tablist]').forEach((list) => {
     const tabs = $$('[role=tab]', list);
@@ -153,6 +165,17 @@
     window.addEventListener('hashchange', fromHash);
     fromHash();
   });
+
+  // 하위 메뉴 줄(시공사례·회사소개): 주소의 #과 같은 구역 링크를 고른 상태로 표시
+  const lnbLinks = $$('.lnb a[href^="#"]');
+  if (lnbLinks.length) {
+    const mark = () => lnbLinks.forEach((a) => {
+      if (a.getAttribute('href') === location.hash) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+    window.addEventListener('hashchange', mark);
+    mark();
+  }
 
   /* 3) 자주 묻는 질문 - 분류 + 낱말 검색 (첫 화면 검색창에서 넘어온 말도 받음) */
   const faqList = $('#faq-list');
