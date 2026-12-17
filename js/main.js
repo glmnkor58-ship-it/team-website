@@ -1,11 +1,19 @@
 /* ㈜펜테크 리뉴얼 사이트 - 공통 스크립트
    0) 행사 띠 닫기, 첫 화면 전환 효과, 스크롤하면 나타나는 효과, 맨 위로 버튼
    1) 상단 메뉴·펼침 메뉴, 하단 메뉴 열고 닫기  2) 탭 전환(뒤로가기 포함)·협약사 지역 고르기·인증서 크게 보기  3) 자주 묻는 질문 검색·열고 닫기
-   4) 옥상남TV 영상 문제별 분류  5) 문의 폼 입력 확인 (서버 전송 없음) */
+   4) 옥상남TV 영상 문제별 분류  5) 문의 폼 입력 확인 (서버 전송 없음)
+   영어판(en/*.html, <html lang="en">)에서는 같은 기능에 영어 안내 문구를 씀 */
 {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const EN = document.documentElement.lang === 'en';
+  const L = (ko, en) => (EN ? en : ko);   // 한국어판 문구, 영어판 문구
+
+  // 언어 바꾸기(KO / EN): 보고 있던 탭(#wall 등)을 그대로 열어 줌
+  $$('.lang a:not([aria-current])').forEach((a) => a.addEventListener('click', () => {
+    if (location.hash) a.href = a.getAttribute('href').split('#')[0] + location.hash;
+  }));
 
   /* 0) 맨 위 행사 띠 닫기 */
   const strip = $('#event-strip');
@@ -106,7 +114,7 @@
     const setPaused = (p) => {
       paused = p;
       pauseBtn.classList.toggle('paused', p);
-      pauseBtn.setAttribute('aria-label', p ? '자동 넘김 다시 시작' : '자동 넘김 멈추기');
+      pauseBtn.setAttribute('aria-label', p ? L('자동 넘김 다시 시작', 'Resume auto-play') : L('자동 넘김 멈추기', 'Pause auto-play'));
     };
     $('.sl-arrow.prev', slider).addEventListener('click', () => go(cur - 1));
     $('.sl-arrow.next', slider).addEventListener('click', () => go(cur + 1));
@@ -269,7 +277,7 @@
     if (!menuBtn || !gnb) return;
     gnb.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', open);
-    menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    menuBtn.setAttribute('aria-label', open ? L('메뉴 닫기', 'Close menu') : L('메뉴 열기', 'Open menu'));
     menuBtn.textContent = open ? '✕' : '☰';
     if (!open) closeSubs();
   };
@@ -399,7 +407,7 @@
         tr.hidden = !ok;
         if (ok) n += 1;
       });
-      if (ptCount) ptCount.textContent = `${r === 'all' ? '전체' : r} 협약사 ${n}곳`;
+      if (ptCount) ptCount.textContent = EN ? `${r === 'all' ? 'All regions' : r}: ${n} partner companies` : `${r === 'all' ? '전체' : r} 협약사 ${n}곳`;
     };
     ptChips.forEach((c) => c.addEventListener('click', () => {
       ptChips.forEach((x) => x.setAttribute('aria-pressed', x === c));
@@ -444,7 +452,16 @@
     });
 
     // 검색어와 관련된 페이지 안내
-    const RELATED = [
+    const RELATED = EN ? [
+      [/roof|leak|shingle|parapet|tile/i, 'tech.html#roof', 'Roof waterproofing'],
+      [/wall|crack|ALC|dry-?vit|brick|paint/i, 'tech.html#wall', 'Exterior wall waterproofing'],
+      [/parking|floor|slip|polyurea|penter|road ?guard|odou?r|epoxy/i, 'tech.html#floor', 'Floor methods'],
+      [/drone|diagnos|aireka|airreka|\bAI\b/i, 'cases.html#airreka', 'AIREKA diagnosis'],
+      [/video|youtube|oksangnam/i, 'cases.html#tv', 'Videos'],
+      [/partner|dealer|contractor/i, 'contact.html#partner', 'Partnership inquiry'],
+      [/patent|certif|history|company|test/i, 'about.html#cert', 'Patents & certifications'],
+      [/quote|estimate|consult|inquir|cost|price|call|phone/i, 'contact.html#quote', 'Request a quote'],
+    ] : [
       [/지붕|옥상|루프|기와|슁글|파라펫|누수/, 'tech.html#roof', '지붕 방수 공법'],
       [/외벽|균열|ALC|드라이비트|타일|벽돌|월터|도장|페인트/i, 'tech.html#wall', '외벽 방수 공법'],
       [/주차장|바닥|미끄럼|폴리우레아|펜터|로드|냄새|에폭시/, 'tech.html#floor', '바닥 공법'],
@@ -471,12 +488,12 @@
         // 검색했을 때는 찾은 답을 바로 펼쳐 보여줌
         setOpen($('button', li), !!(q && ok));
       });
-      if (count) count.textContent = q ? `'${q}' 검색 결과 ${shown}개` : '';
+      if (count) count.textContent = q ? L(`'${q}' 검색 결과 ${shown}개`, `${shown} result${shown === 1 ? '' : 's'} for '${q}'`) : '';
       if (empty) empty.hidden = shown > 0;
       if (related) {
         const hits = q ? RELATED.filter(([re]) => re.test(q)) : [];
         related.hidden = !hits.length;
-        related.innerHTML = hits.length ? '함께 보면 좋은 곳 ' + hits.map(([, href, t]) => `<a href="${href}">${esc(t)}</a>`).join('') : '';
+        related.innerHTML = hits.length ? L('함께 보면 좋은 곳 ', 'See also ') + hits.map(([, href, t]) => `<a href="${href}">${esc(t)}</a>`).join('') : '';
       }
     };
     const chips = $$('#faq-chips .chip');
@@ -498,7 +515,7 @@
       const btns = $$('#faq-list > li:not([hidden]) button');
       const open = btns.some((b) => b.getAttribute('aria-expanded') !== 'true');
       btns.forEach((b) => setOpen(b, open));
-      allBtn.textContent = open ? '모두 닫기' : '모두 펼치기';
+      allBtn.textContent = open ? L('모두 닫기', 'Collapse all') : L('모두 펼치기', 'Expand all');
     });
     // 첫 화면 검색창에서 넘어온 검색어 (faq.html?q=누수)
     const fromUrl = new URLSearchParams(location.search).get('q');
@@ -549,18 +566,31 @@
   const BEFORE_AFTER = ['7xTBTR9cNz8', 'IXmismGm7_Q', 'L6ZxXGyxnkU', 'byK9A3CIBiQ', 'wSZ9GYbHfoA', 'ntsHWE8hDDk'];
   // 관리소장님·건물주가 자주 묻는 문제를 다룬 영상 (조회수가 아니라 자주 묻는 질문 기준으로 고름)
   const FIRST = ['36cPU5Ue2kc', 'A-2iZnkZ9Fo', 'VmghBW3ZedI', '9_TeIpvfIEc', 'sOnqqD5pO6A', '7xTBTR9cNz8'];
-  const LABEL = { 지붕: '옥상·지붕 누수', 외벽: '외벽 균열·누수', 바닥: '주차장·바닥', 회사: '회사 이야기' };
+  const LABEL = EN ? { 지붕: 'Roof leaks', 외벽: 'Exterior wall cracks', 바닥: 'Parking & floors', 회사: 'Company story' }
+    : { 지붕: '옥상·지붕 누수', 외벽: '외벽 균열·누수', 바닥: '주차장·바닥', 회사: '회사 이야기' };
+  // 영어판: pentech.kr/eng 시공사례에 영어 제목이 있는 영상만 영어 제목 (해시태그는 뺌). 나머지는 한국어 제목 그대로
+  const EN_TITLE = {
+    'L6ZxXGyxnkU': 'Before and after inspection video of Jamsil RiOO Apartment: “Perfectly waterproofing severe leaks on the metal roof.”',
+    'D3QtLHcFpRU': 'Key step of leak solution: Impregnation process on metal and gabled roof construction',
+    'frrHIi2P1YI': 'ALC block! It’s a falling hazard! (feat. Mansu-dong Kumho APT) – Roof Guard Episode 131',
+    'VmghBW3ZedI': 'Exterior wall repair method for apartment ALC blocks',
+    'RK4e4IPsM9w': 'Roof Guard Episode 22 – “ALC wall leakage! Here’s the solution!”',
+    'Vy4Rze32DPk': 'What happens when PenterGuard flooring is installed carelessly',
+    'lHHShmBjngA': 'What exactly is this material used for?',
+    '4mUDoZ0Jqx4': 'Know the 3 No’s + 1 Communication rule or you’ll lose all your customers',
+    'A-2iZnkZ9Fo': 'Why Roof Guard is essential for chronic leaks',
+  };
   const byId = (id) => VIDEOS.find((v) => v[0] === id);
   const card = ([id, cat, title]) => `
     <a class="vid" href="https://www.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener">
       <span class="thumb"><img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></span>
       <span class="cat">${esc(LABEL[cat] || cat)}</span>
-      <span class="ttl">${esc(title)}</span>
+      ${EN && EN_TITLE[id] ? `<span class="ttl">${esc(EN_TITLE[id])}</span>` : `<span class="ttl"${EN ? ' lang="ko"' : ''}>${esc(title)}</span>`}
     </a>`;
 
   // 메인: 지붕·외벽·바닥 문제별로 한 편씩
   const picks = $('#video-picks');
-  if (picks) picks.innerHTML = ['36cPU5Ue2kc', 'VmghBW3ZedI', 'sOnqqD5pO6A'].map((id) => card(byId(id))).join('');
+  if (picks) picks.innerHTML = (EN ? ['A-2iZnkZ9Fo', 'VmghBW3ZedI', 'Vy4Rze32DPk'] : ['36cPU5Ue2kc', 'VmghBW3ZedI', 'sOnqqD5pO6A']).map((id) => card(byId(id))).join('');
 
   // 시공사례 지붕·외벽·바닥 탭: 같은 영상 목록에서 그 부위 영상만
   $$('[data-videos]').forEach((box) => {
@@ -578,7 +608,7 @@
       else if (k === '전체') list = VIDEOS;
       else list = VIDEOS.filter((v) => v[1] === k);
       all.innerHTML = list.map(card).join('');
-      if (count) count.textContent = k === '전체' ? `영상 ${list.length}편 모두` : `영상 ${list.length}편`;
+      if (count) count.textContent = k === '전체' ? L(`영상 ${list.length}편 모두`, `All ${list.length} videos`) : L(`영상 ${list.length}편`, `${list.length} videos`);
     };
     const chips = $$('#video-chips .chip');
     chips.forEach((c) => c.addEventListener('click', () => {
@@ -598,7 +628,10 @@
     //  협약 안내 (#partners, #partner): '협약사 찾기'·'협약 문의' 탭만, 견적 전용 항목은 숨김
     const tl = $('#ask-tabs');
     const h1 = $('.ask-h');
-    const PH = {
+    const PH = EN ? {
+      '견적 문의': { org: 'e.g. OO Apartment management office', msg: 'e.g. Water leaks through the top-floor ceiling of our 15-story apartment when it rains. Urethane waterproofing was done 5 years ago.' },
+      '협약 문의': { org: 'e.g. OO Construction', msg: 'e.g. Your service area, main types of work, and the methods you would like to partner on.' },
+    } : {
       '견적 문의': { org: '예: OO아파트 관리사무소', msg: '예: 15층 아파트 옥상에서 비가 오면 꼭대기 층 천장에 물이 샙니다. 우레탄 방수는 5년 전에 했습니다.' },
       '협약 문의': { org: '예: OO건설', msg: '예: 시공 지역, 주로 하는 공사, 협약을 원하는 공법 등을 적어 주세요.' },
     };
@@ -608,8 +641,8 @@
       const next = partnerScreen ? 'partner' : 'quote';
       if (tl) tl.hidden = !partnerScreen;
       if ($('#t-quote')) $('#t-quote').hidden = true;
-      if (h1) h1.textContent = partnerScreen ? '협약 안내' : '견적 문의';
-      document.title = (partnerScreen ? '협약 안내' : '견적 문의') + ' · ㈜펜테크';
+      if (h1) h1.textContent = partnerScreen ? L('협약 안내', 'Partners') : L('견적 문의', 'Request a Quote');
+      document.title = h1.textContent + L(' · ㈜펜테크', ' · PENTECH');
       typeSel.value = partnerScreen ? '협약 문의' : '견적 문의';
       form.dataset.type = typeSel.value;
       $$('.only-quote').forEach((el) => { el.hidden = typeSel.value !== '견적 문의'; });
@@ -617,7 +650,7 @@
       $('#f-org').placeholder = PH[typeSel.value].org;
       $('#f-msg').placeholder = PH[typeSel.value].msg;
       const btn = $('button[type=submit]', form);
-      if (btn) btn.textContent = typeSel.value === '협약 문의' ? '협약 문의 남기기' : '견적 문의 남기기';
+      if (btn) btn.textContent = EN ? 'Submit' : typeSel.value === '협약 문의' ? '협약 문의 남기기' : '견적 문의 남기기';
       // 다른 화면으로 옮기면, 앞 화면에서 접수 확인까지 끝낸 양식은 새 양식으로 돌려놓음
       if (screen && screen !== next && !done.hidden) {
         form.reset();
@@ -638,11 +671,11 @@
     if (location.hash === '#airreka' && $('#f-part-airreka')) $('#f-part-airreka').checked = true;
 
     const rules = {
-      'f-name': (v) => (v.trim().length >= 2 ? '' : '담당자 이름을 2글자 이상 적어 주세요.'),
-      'f-org': (v) => (v.trim() ? '' : '단지명이나 회사명을 적어 주세요.'),
-      'f-tel': (v) => (/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, '')) ? '' : '연락처를 010-1234-5678 같은 형식으로 적어 주세요.'),
-      'f-mail': (v) => (!v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : '이메일 주소 형식을 확인해 주세요.'),
-      'f-msg': (v) => (v.trim().length >= 10 ? '' : '문의 내용을 10글자 이상 적어 주세요.'),
+      'f-name': (v) => (v.trim().length >= 2 ? '' : L('담당자 이름을 2글자 이상 적어 주세요.', 'Enter a contact name of at least 2 characters.')),
+      'f-org': (v) => (v.trim() ? '' : L('단지명이나 회사명을 적어 주세요.', 'Enter your company or complex name.')),
+      'f-tel': (v) => (/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, '')) ? '' : L('연락처를 010-1234-5678 같은 형식으로 적어 주세요.', 'Enter a Korean phone number such as 010-1234-5678.')),
+      'f-mail': (v) => (!v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : L('이메일 주소 형식을 확인해 주세요.', 'Check the email address format.')),
+      'f-msg': (v) => (v.trim().length >= 10 ? '' : L('문의 내용을 10글자 이상 적어 주세요.', 'Enter at least 10 characters of inquiry details.')),
     };
     const check = (id) => {
       const el = document.getElementById(id);
@@ -667,7 +700,7 @@
       e.preventDefault();
       let ok = Object.keys(rules).map(check).every(Boolean);
       const agree = $('#f-agree');
-      $('#f-agree-err').textContent = agree.checked ? '' : '개인정보 수집에 동의해 주셔야 문의를 남길 수 있습니다.';
+      $('#f-agree-err').textContent = agree.checked ? '' : L('개인정보 수집에 동의해 주셔야 문의를 남길 수 있습니다.', 'You need to agree to the collection of personal information to send an inquiry.');
       ok = ok && agree.checked;
       if (!ok) {
         const first = $('.bad', form) || agree;
@@ -676,12 +709,12 @@
       }
       const parts = $$('input[name=part]:checked', form).map((c) => c.value);
       const rows = [
-        ['문의 유형', typeSel.value],
-        ['담당자', $('#f-name').value],
-        ['단지·회사명', $('#f-org').value],
-        ['연락처', $('#f-tel').value],
+        [L('문의 유형', 'Inquiry type'), EN ? (typeSel.value === '협약 문의' ? 'Partnership Inquiry' : 'Request a Quote') : typeSel.value],
+        [L('담당자', 'Contact person'), $('#f-name').value],
+        [L('단지·회사명', 'Company name'), $('#f-org').value],
+        [L('연락처', 'Contact number'), $('#f-tel').value],
       ];
-      if (typeSel.value === '견적 문의') rows.push(['공사 부위', parts.join(', ') || '선택 안 함']);
+      if (typeSel.value === '견적 문의') rows.push([L('공사 부위', 'Work area'), parts.join(', ') || L('선택 안 함', 'None selected')]);
       $('#done-list').innerHTML = rows.map(([k, v]) => `<li><b>${esc(k)}</b> ${esc(v)}</li>`).join('');
       done.hidden = false;
       form.hidden = true;

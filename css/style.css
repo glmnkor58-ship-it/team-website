@@ -108,6 +108,20 @@ p{margin:0 0 1em}
   .menu-btn{margin-left:auto}
   .top .btn.main{display:none}
 }
+/* 언어 선택 KO / EN: 넓은 화면은 상담 버튼 오른쪽, ☰ 화면은 ☰ 왼쪽 */
+.lang{display:flex;align-items:center;order:5;font-size:15px;font-weight:700;letter-spacing:.02em}
+.lang a{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;padding:0 6px;color:var(--sub);text-decoration:none;border-radius:8px}
+.lang a+a::before{content:"";position:absolute;left:0;top:50%;height:14px;margin-top:-7px;border-left:1px solid var(--line)}
+.lang a[aria-current]{color:var(--navy)}
+.lang a:not([aria-current]):hover{color:var(--blue);text-decoration:underline}
+@media(max-width:1080px){.lang{order:1}}
+@media(max-width:860px){.top .lang{margin-left:auto}.top:has(.lang) .menu-btn{margin-left:0}}
+/* 상담 버튼 글자는 한 줄로. 메뉴가 한 줄에 겨우 들어가는 폭에서는 칸 사이를 좁힘 */
+.top .btn{white-space:nowrap}
+@media(min-width:1081px) and (max-width:1199px){.top .wrap{gap:12px}}
+/* 영어판 로고 (pentech.kr/eng 로고 원본, 196×39) */
+.logo.logo-en img{height:32px}
+.foot .logo.logo-en img{height:30px}
 /* 반투명 머리말: 뒤 내용이 흐리게 비침. backdrop-filter를 지원하지 않는 브라우저는 위의 불투명 흰색 그대로
    흐림은 ::before에 줘서, 펼침 판(.sub)도 따로 흐림을 받을 수 있게 함 */
 @supports((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))){
@@ -683,6 +697,9 @@ body:has(.to-top.show) .quick .q-tel{margin-right:64px;margin-bottom:4px}
 .bar-over-hero .top:not(:has(.gnb.open)) .gnb-list>li>a,.bar-over-hero .top:not(:has(.gnb.open)) .sub-btn,.bar-over-hero .top:not(:has(.gnb.open)) .menu-btn{color:#fff}
 .bar-over-hero .top:not(:has(.gnb.open)) .gnb-list>li>a:hover,.bar-over-hero .top:not(:has(.gnb.open)) .sub-btn:hover{background:rgba(255,255,255,.14);color:#fff}
 .bar-over-hero .top:not(:has(.gnb.open)) .menu-btn{border-color:rgba(255,255,255,.45)}
+.bar-over-hero .top:not(:has(.gnb.open)) .lang a{color:rgba(255,255,255,.85)}
+.bar-over-hero .top:not(:has(.gnb.open)) .lang a[aria-current]{color:#fff}
+.bar-over-hero .top:not(:has(.gnb.open)) .lang a+a::before{border-color:rgba(255,255,255,.4)}
 @supports((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))){
   .bar-over-hero .top:not(:has(.gnb.open)){background:transparent}
   /* 거의 투명하게: "무엇을 찾으시나요?" 사진은 이미 남색 막이 덮여 있어 흰 글자 명암비 9:1 이상 */
