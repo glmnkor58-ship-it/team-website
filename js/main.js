@@ -182,6 +182,80 @@
     updBar();
   }
 
+  /* 루프가드 7공정 3D 모형 (공법소개 › 지붕)
+     - 넓은 화면: 이 칸을 지나며 아래로 내릴수록 층이 펼쳐짐 / 좁은 화면·직접 조작: '펼치기' 막대
+     - 모형을 끌거나(마우스·터치 좌우) 화살표 키로 돌려 보기, 목록을 누르면 그 단계까지만 쌓아서 보여 줌 */
+  const rg = $('#rg3d');
+  if (rg) {
+    const root = document.documentElement;
+    root.classList.add('js-rg3d');
+    const view = $('.rg3d-view', rg);
+    const range = $('#rg3d-open', rg);
+    const items = $$('.rg3d-list li', rg);
+    const layers = $$('.rg-layer', rg);
+    const START = { rx: 58, rz: -38 };
+    let rx = START.rx, rz = START.rz, e = 0.35;
+    const wide = () => window.matchMedia('(min-width: 901px)').matches;
+    const setAngle = () => { rg.style.setProperty('--rx', rx + 'deg'); rg.style.setProperty('--rz', rz + 'deg'); };
+    const setOpen = (v, from) => {
+      e = Math.min(1, Math.max(0, v));
+      rg.style.setProperty('--e', e.toFixed(3));
+      if (from !== 'range') range.value = Math.round(e * 100);
+      // 펼쳐진 만큼 아래층부터 차례로 표시, 가장 최근 층을 강조
+      const n = Math.min(7, Math.floor(e * 8 + 0.0001));
+      items.forEach((li) => {
+        const i = +li.dataset.i;
+        li.classList.toggle('done', i <= n);
+        li.classList.toggle('now', i === n);
+      });
+      // 고른 단계까지만 그림에 쌓이고, 그 위 단계는 숨김 (시공 순서대로 한 층씩 올라감)
+      layers.forEach((l, i) => { l.classList.toggle('now', i === n); l.classList.toggle('off', i > n); });
+    };
+    // 넓은 화면에서는 스크롤 위치로 펼침
+    const onScroll = () => {
+      if (!wide() || rg.closest('[hidden]')) return;
+      const r = rg.getBoundingClientRect();
+      const span = Math.max(1, rg.offsetHeight - window.innerHeight * 0.75);
+      const p = Math.min(1, Math.max(0, (96 - r.top) / span));
+      setOpen(p, 'scroll');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    range.addEventListener('input', () => setOpen(range.value / 100, 'range'));
+    // 목록을 누르면 그 층까지 펼침
+    items.forEach((li) => $('button', li).addEventListener('click', () => setOpen((+li.dataset.i + 0.5) / 8)));
+    // 끌어서 돌리기
+    let drag = null;
+    view.addEventListener('pointerdown', (ev) => {
+      drag = { x: ev.clientX, y: ev.clientY, rx, rz, mouse: ev.pointerType === 'mouse' };
+      view.classList.add('dragging');
+      try { view.setPointerCapture(ev.pointerId); } catch (err) {}
+    });
+    view.addEventListener('pointermove', (ev) => {
+      if (!drag) return;
+      rz = drag.rz + (ev.clientX - drag.x) * 0.4;
+      if (drag.mouse) rx = Math.min(80, Math.max(20, drag.rx - (ev.clientY - drag.y) * 0.3));
+      setAngle();
+    });
+    const endDrag = () => { drag = null; view.classList.remove('dragging'); };
+    view.addEventListener('pointerup', endDrag);
+    view.addEventListener('pointercancel', endDrag);
+    view.addEventListener('keydown', (ev) => {
+      const k = ev.key;
+      if (k === 'ArrowLeft') rz -= 8;
+      else if (k === 'ArrowRight') rz += 8;
+      else if (k === 'ArrowUp') rx = Math.max(20, rx - 6);
+      else if (k === 'ArrowDown') rx = Math.min(80, rx + 6);
+      else return;
+      ev.preventDefault();
+      setAngle();
+    });
+    $('.rg3d-reset', rg).addEventListener('click', () => { rx = START.rx; rz = START.rz; setAngle(); });
+    setAngle();
+    setOpen(e);
+    onScroll();
+  }
+
   /* 1) 상단 메뉴 - ☰ 메뉴 열고 닫기 + 대분류별 펼침 메뉴 (마우스·터치·키보드) */
   const menuBtn = $('.menu-btn');
   const gnb = $('.gnb');

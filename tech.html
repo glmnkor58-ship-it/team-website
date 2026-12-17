@@ -160,10 +160,41 @@
       </div>
 
       <h3 style="margin-top:40px">시공 순서 (7공정)</h3>
-      <ol class="steps">
-        <li>하도 도포</li><li>코너·취약 부위 띠 작업</li><li>시트 부착</li><li>중도 함침</li><li>중도 1차 도포</li><li>중도 2차 도포</li><li>상도 차열 코팅</li>
-      </ol>
-      <p class="note" style="margin-top:10px">적용 지붕: 슁글(박공), 슬라브, 기와, 칼라 강판, 파라펫</p>
+      <section class="rg3d" id="rg3d" aria-label="루프가드 7공정 층 구조 모형">
+        <div class="rg3d-stage">
+          <div class="rg3d-text">
+            <p class="rg3d-help">아래로 내리거나 단계를 누르면 시공 순서대로 한 층씩 쌓여요. 모형을 끌면 돌려 볼 수 있어요.</p>
+            <ol class="rg3d-list">
+              <li data-i="0"><button type="button"><b>시공표면</b> 콘크리트 또는 기존 도장면</button></li>
+              <li data-i="1"><button type="button"><b>1차</b> 바탕정리 및 Roof Guard 하도</button></li>
+              <li data-i="2"><button type="button"><b>2차</b> Roof Guard 중도 초벌 도포</button></li>
+              <li data-i="3"><button type="button"><b>3차</b> Roof Guard 시트 부착</button></li>
+              <li data-i="4"><button type="button"><b>4차</b> Roof Guard 중도 함침</button></li>
+              <li data-i="5"><button type="button"><b>5차</b> Roof Guard 중도 1차 도포</button></li>
+              <li data-i="6"><button type="button"><b>6차</b> Roof Guard 중도 2차 도포</button></li>
+              <li data-i="7"><button type="button"><b>7차</b> Roof Guard 상도 차열코팅 <small>주문 색상 가능 · 뜨거운 여름이 시원해집니다</small></button></li>
+            </ol>
+          </div>
+          <div class="rg3d-view" tabindex="0" role="img" aria-label="루프가드 층 구조 3D 모형. 화살표 키로 돌릴 수 있습니다.">
+            <div class="rg3d-scene">
+              <div class="rg-layer" style="--i:0"></div>
+              <div class="rg-layer" style="--i:1"></div>
+              <div class="rg-layer" style="--i:2"></div>
+              <div class="rg-layer" style="--i:3"></div>
+              <div class="rg-layer" style="--i:4"></div>
+              <div class="rg-layer" style="--i:5"></div>
+              <div class="rg-layer" style="--i:6"></div>
+              <div class="rg-layer" style="--i:7"></div>
+            </div>
+          </div>
+          <div class="rg3d-ctrl">
+            <label for="rg3d-open">공정 단계</label>
+            <input type="range" id="rg3d-open" min="0" max="100" value="35">
+            <button type="button" class="rg3d-reset">처음 각도로</button>
+          </div>
+        </div>
+      </section>
+      <p class="note" style="margin-top:10px">적용 지붕: 슁글(박공), 슬라브, 기와, 칼라 강판, 파라펫 · 공정 출처: pentech.kr 기술공법 › 루프가드 7공정 공법 개요</p>
 
       <h3 style="margin-top:40px">성능 시험 결과</h3>
       <div class="scroll"><table>

@@ -719,3 +719,57 @@ body:has(.to-top.show) .quick .q-tel{margin-right:64px;margin-bottom:4px}
   }
 }
 @media(prefers-reduced-motion:reduce){.immersive .topbar{transition:none}}
+
+/* ===== 루프가드 7공정 3D 층 모형 (공법소개 › 지붕) =====
+   아래로 내리면 층이 펼쳐지고, 끌면 돌아감. 라이브러리 없이 CSS 3D로 만듦 */
+.rg3d{--e:.35;--rx:58deg;--rz:-38deg;--W:400px;--D:340px;--T:16px;--step:30px;--gap:26px;--shrink:.2;margin-top:6px}
+.rg3d-stage{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.5fr);grid-template-rows:1fr auto;gap:8px 28px;align-items:center;background:linear-gradient(180deg,#f3f6fb,#e9eef7);border-radius:18px;padding:clamp(20px,3vw,36px)}
+.rg3d-text{grid-row:1/3}
+.rg3d-help{margin:0 0 10px;font-size:14px;line-height:1.5;color:var(--muted,#555)}
+.rg3d-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.rg3d-list button{width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:8px;padding:4px 10px;font:inherit;font-size:14px;line-height:1.4;color:#7a8190;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.rg3d-list b{display:inline-block;min-width:4.6em;margin-right:6px;padding:1px 6px;border-radius:5px;background:#c9cfdb;color:#fff;font-size:12px;text-align:center;transition:background .25s}
+.rg3d-list small{display:block;margin-left:calc(4.6em + 14px);font-size:12px;font-weight:400;color:inherit;opacity:.85}
+.rg3d-list li.done button{color:var(--ink,#222)}
+.rg3d-list li.done b{background:var(--navy)}
+.rg3d-list li.now button{background:#fff;border-color:#cdd8ee;color:var(--navy);font-weight:700;box-shadow:0 2px 8px rgba(24,28,97,.08)}
+.rg3d-list li.now b{background:var(--blue)}
+.rg3d-view{position:relative;height:min(520px,62vh);min-height:380px;perspective:1600px;cursor:grab;touch-action:pan-y;outline:none;border-radius:14px}
+.rg3d-view:focus-visible{box-shadow:0 0 0 3px var(--blue)}
+.rg3d-view.dragging{cursor:grabbing}
+.rg3d-view.dragging .rg3d-scene{transition:none}
+.rg3d-scene{position:absolute;left:50%;top:52%;width:var(--W);height:var(--D);margin:calc(var(--D) / -2) 0 0 calc(var(--W) / -2);transform-style:preserve-3d;transition:transform .35s ease;transform:scale(calc(1 - var(--e) * var(--shrink))) rotateX(var(--rx)) rotateZ(var(--rz)) translateZ(calc(-3.5 * (var(--T) + var(--e) * var(--gap))))}
+.rg-layer{position:absolute;left:0;top:0;width:100%;height:calc(var(--D) - var(--i) * var(--step));transform-style:preserve-3d;transform:translateZ(calc(var(--i) * var(--T) + var(--i) * var(--e) * var(--gap)));transition:transform .35s ease,box-shadow .3s;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.rg-layer::before,.rg-layer::after{content:"";position:absolute;background:inherit;filter:brightness(.78)}
+.rg-layer::before{left:0;bottom:0;width:100%;height:var(--T);transform-origin:bottom;transform:rotateX(90deg)}
+.rg-layer::after{top:0;right:0;width:var(--T);height:100%;transform-origin:right;transform:rotateY(-90deg);filter:brightness(.66)}
+.rg-layer:nth-child(1){--c:repeating-radial-gradient(circle at 30% 40%,#8f9193 0 2px,#a4a6a8 2px 5px,#7e8082 5px 7px)}
+.rg-layer:nth-child(2){--c:linear-gradient(135deg,#dcdcd8,#cfcfca)}
+.rg-layer:nth-child(3){--c:linear-gradient(135deg,#5aa84a,#3f8c35)}
+.rg-layer:nth-child(4){--c:repeating-linear-gradient(35deg,#e9e9e6 0 3px,#dadad6 3px 6px,#f2f2ef 6px 9px)}
+.rg-layer:nth-child(5){--c:linear-gradient(135deg,#f3ebc0,#e6dba4)}
+.rg-layer:nth-child(6){--c:linear-gradient(135deg,#b4e0c9,#94cfb1)}
+.rg-layer:nth-child(7){--c:linear-gradient(135deg,#9a9a9c,#7f8082)}
+.rg-layer:nth-child(8){--c:linear-gradient(135deg,#fbfbf9,#ececea)}
+.rg-layer.now{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 0 0 3px #1673d6}
+.rg-layer.off{visibility:hidden;transform:translateZ(calc(var(--i) * var(--T) + var(--i) * var(--e) * var(--gap) + 220px));transition:transform .35s ease,box-shadow .3s,visibility 0s linear .35s}
+.rg3d-ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;font-size:16px}
+.rg3d-ctrl input{width:min(260px,50vw);accent-color:var(--blue)}
+.rg3d-reset{border:1px solid #cdd3de;background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:15px;cursor:pointer}
+/* 스크립트가 있으면: 이 칸을 길게 만들고 모형을 화면에 붙여 둔 채로 펼침 */
+.js-rg3d .rg3d{height:200vh}
+.js-rg3d .rg3d-stage{position:sticky;top:96px}
+@media(max-width:900px){
+  .rg3d{--W:300px;--D:260px;--T:12px;--step:22px;--gap:16px;--shrink:.26}
+  .rg3d-stage{grid-template-columns:1fr;grid-template-rows:auto auto auto}
+  .rg3d-text{grid-row:auto;order:2}
+  .rg3d-view{order:1;height:330px;min-height:0}
+  .rg3d-ctrl{order:3}
+  .rg3d-list{grid-template-columns:1fr 1fr;gap:2px 4px}
+  .rg3d-list button{font-size:13px;padding:4px 6px}
+  .rg3d-list b{min-width:0;font-size:11px}
+  .rg3d-list small{display:none}
+  .js-rg3d .rg3d{height:auto}
+  .js-rg3d .rg3d-stage{position:static}
+}
+@media(prefers-reduced-motion:reduce){.rg-layer,.rg3d-scene{transition:none}}
