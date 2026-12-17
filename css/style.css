@@ -49,7 +49,8 @@ p{margin:0 0 1em}
 .logo img{height:40px;width:auto}
 .gnb{display:flex;align-self:stretch;margin-left:auto}
 .gnb ul{list-style:none;margin:0;padding:0}
-.gnb-list{display:flex;gap:2px}
+.gnb-list{display:flex}
+@media(min-width:1081px){.gnb-list>li:not(:last-child){padding-right:2px}} /* 사이를 빈틈(gap) 대신 안쪽 여백으로: 마우스가 옆 메뉴로 갈 때 펼침이 닫혔다 열리며 깜빡이지 않게 */
 .gnb-list>li{display:flex;align-items:center} /* position 없음: 펼침 판은 머리말(.top) 전체 폭 기준 */
 .gnb a{display:block;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:500;font-size:18px}
 .gnb-list>li>a{padding-right:2px}
@@ -106,6 +107,41 @@ p{margin:0 0 1em}
 @media(max-width:860px){
   .menu-btn{margin-left:auto}
   .top .btn.main{display:none}
+}
+/* 반투명 머리말: 뒤 내용이 흐리게 비침. backdrop-filter를 지원하지 않는 브라우저는 위의 불투명 흰색 그대로
+   흐림은 ::before에 줘서, 펼침 판(.sub)도 따로 흐림을 받을 수 있게 함 */
+@supports((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))){
+  .top{background:transparent}
+  .top::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:none}
+  @media(min-width:1081px){
+    /* 현재 쪽 메뉴: 파란 글자는 비치는 배경 위에서 명암비 4.5:1이 안 나와서, 글자는 남색 + 파란 밑줄로 표시 */
+    .gnb a[aria-current=page]{color:var(--navy);text-decoration:underline 3px var(--blue);text-underline-offset:9px}
+    .sub{background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top-color:transparent}
+    /* 펼침 메뉴가 열리면 메뉴 줄도 펼침 메뉴와 같은 색·투명도로 (한 장처럼 보이게, 사이 줄도 없앰) */
+    .top:has(.has-sub.open){border-bottom-color:transparent}
+    .top:has(.has-sub.open)::before{background:rgba(255,255,255,.95)}
+  }
+  @media(hover:hover) and (min-width:1081px){
+    .top:has(.has-sub:hover){border-bottom-color:transparent}
+    .top:has(.has-sub:hover)::before{background:rgba(255,255,255,.95)}
+  }
+  /* ☰ 메뉴를 연 동안에는 판 전체를 불투명하게 (휴대폰에서 뒤가 비쳐 글자가 흐려지지 않게) */
+  @media(max-width:1080px){
+    .top:has(.gnb.open)::before{background:#fff}
+    .gnb.open{background:#fff}
+  }
+}
+/* 펼침 메뉴가 열린 동안(큰 화면) 나머지 화면을 어둡게 해서 메뉴에 집중 (흰 바탕이 #242424 정도로 보이는 진하기)
+   막은 판마다 따로 붙어 있어서, 서서히 나타나게 하면 다른 메뉴로 넘어갈 때마다 다시 밝아졌다 어두워짐 → 바로 나타나게 함
+   어두운 막은 펼침 판 바로 아래부터 깔아서, 메뉴 뒤로 비치는 배경은 어두워지지 않게 함. 막은 누름·마우스를 통과시킴 */
+@media(min-width:1081px){
+  .sub::after{content:"";position:absolute;left:0;right:0;top:100%;height:100vh;background:rgba(0,0,0,.86);pointer-events:none}
+  .top:has(.has-sub.open),.topbar:has(.has-sub.open){z-index:62} /* 오른쪽 아래 상담 버튼도 막 아래로 */
+  body:has(.top .has-sub.open) .event-strip{filter:brightness(.14)}
+}
+@media(hover:hover) and (min-width:1081px){
+  .top:has(.has-sub:hover),.topbar:has(.has-sub:hover){z-index:62}
+  body:has(.top .has-sub:hover) .event-strip{filter:brightness(.14)}
 }
 
 /* 메인 첫 화면 */
@@ -630,10 +666,56 @@ body:has(.to-top.show) .quick .q-tel{margin-right:64px;margin-bottom:4px}
 }
 
 /* ===== 메인 첫 화면 몰입 모드 =====
-   슬라이드와 "무엇을 찾으시나요?"까지는 화면을 꽉 채우고, 아래 내용이 보이기 시작하면 위에 무료 진단 띠와 메뉴가 내려옴 */
+   첫 화면은 슬라이드가 화면을 꽉 채우고, 한 번 내려 "무엇을 찾으시나요?" 장면이 되면 위에 무료 진단 띠와 메뉴가 내려옴 */
 .immersive .topbar{position:fixed;top:0;left:0;right:0;z-index:60;transform:translateY(-105%);transition:transform .45s ease,box-shadow .45s}
 .immersive.bar-on .topbar{transform:none;box-shadow:0 6px 20px rgba(0,0,0,.14)}
 .immersive .topbar .top{position:relative}
 .js-hero.immersive .hero-stage{top:0;height:100vh;min-height:520px}
 @supports(height:100svh){.js-hero.immersive .hero-stage{height:100svh}}
+/* 메뉴가 내려와 첫 화면 사진 위에 겹쳐도 제목·버튼이 가리지 않게 머리말 높이(77px)만큼 위 여백 추가 */
+#hero.hero .hero-slides .slide-in{padding-top:calc(clamp(48px,8vh,90px) + 77px)}
+#hero.hero .hero-find .wrap{padding-top:calc(clamp(56px,9vh,100px) + 77px)}
+/* 메뉴가 첫 화면("무엇을 찾으시나요?") 사진 위에 겹쳐 있는 동안: 배경과 어우러지는 남색 반투명, 글자·로고는 흰색
+   더 내려가 사진이 메뉴 아래를 벗어나면 흰색 반투명으로 돌아감. ☰ 메뉴를 연 동안은 흰색 그대로 */
+.top::before,.top .logo img,.gnb-list>li>a,.top .sub-btn{transition:background-color .35s,color .35s,filter .35s}
+.bar-over-hero .top:not(:has(.gnb.open)){background:var(--navy2);border-bottom-color:transparent}
+.bar-over-hero .top:not(:has(.gnb.open)) .logo img{filter:brightness(0) invert(1)}
+.bar-over-hero .top:not(:has(.gnb.open)) .gnb-list>li>a,.bar-over-hero .top:not(:has(.gnb.open)) .sub-btn,.bar-over-hero .top:not(:has(.gnb.open)) .menu-btn{color:#fff}
+.bar-over-hero .top:not(:has(.gnb.open)) .gnb-list>li>a:hover,.bar-over-hero .top:not(:has(.gnb.open)) .sub-btn:hover{background:rgba(255,255,255,.14);color:#fff}
+.bar-over-hero .top:not(:has(.gnb.open)) .menu-btn{border-color:rgba(255,255,255,.45)}
+@supports((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))){
+  .bar-over-hero .top:not(:has(.gnb.open)){background:transparent}
+  /* 거의 투명하게: "무엇을 찾으시나요?" 사진은 이미 남색 막이 덮여 있어 흰 글자 명암비 9:1 이상 */
+  .bar-over-hero .top:not(:has(.gnb.open))::before{background:rgba(24,28,97,.08)}
+  /* 첫 화면 슬라이드 위(Tab으로 메뉴에 들어온 경우)는 사진이 더 밝아서 조금 진하게 (명암비 4.9:1) */
+  .bar-over-hero:not(.bar-sub-clear):has(#hero:not(.step2)) .top:not(:has(.gnb.open))::before{background:rgba(24,28,97,.25)}
+}
+/* 남색 메뉴일 때 펼침 판도 남색 반투명 (흰 배경 위로 내려와도 흰 글자 명암비 5:1 이상) */
+@media(min-width:1081px){
+  .bar-over-hero .top:not(:has(.gnb.open)) .sub{background:rgba(24,28,97,.7);border-top-color:transparent;box-shadow:0 18px 30px rgba(0,0,0,.25)}
+  .bar-over-hero .top:not(:has(.gnb.open)) .sub-head{border-right-color:rgba(255,255,255,.18)}
+  .bar-over-hero .top:not(:has(.gnb.open)) .sub-head strong{color:#fff}
+  .bar-over-hero .top:not(:has(.gnb.open)) .sub-head span{color:#fff}
+  .bar-over-hero .top:not(:has(.gnb.open)) .sub a{color:#fff;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22)}
+  .bar-over-hero .top:not(:has(.gnb.open)) .sub a::after{color:#8fc2ff}
+  .bar-over-hero .top:not(:has(.gnb.open)) .sub a:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32)}
+}
+/* 판 아래가 어두운 사진뿐일 때는 판도 더 투명하게 (흐림을 키워 사진 무늬가 글자를 방해하지 않게) */
+@media(min-width:1081px){
+  .top .sub{transition:background-color .3s}
+  .bar-sub-clear.bar-over-hero .top:not(:has(.gnb.open)) .sub{background:rgba(24,28,97,.3);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+}
+/* 펼침 메뉴가 열리면(마우스를 올리거나 눌러서) 메뉴 줄도 펼침 메뉴와 같은 투명도·흐림으로 바뀌어 한 장처럼 보임 */
+@supports((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))){
+  @media(min-width:1081px){
+    .bar-over-hero .top:not(:has(.gnb.open)):has(.has-sub.open)::before{background:rgba(24,28,97,.7)}
+    .bar-sub-clear.bar-over-hero .top:not(:has(.gnb.open)):has(.has-sub.open)::before{background:rgba(24,28,97,.3);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+    .bar-over-hero:not(.bar-sub-clear):has(#hero:not(.step2)) .top:not(:has(.gnb.open)):has(.has-sub.open)::before{background:rgba(24,28,97,.7)} /* 첫 화면 슬라이드 위 */
+  }
+  @media(hover:hover) and (min-width:1081px){
+    .bar-over-hero .top:not(:has(.gnb.open)):has(.has-sub:hover)::before{background:rgba(24,28,97,.7)}
+    .bar-sub-clear.bar-over-hero .top:not(:has(.gnb.open)):has(.has-sub:hover)::before{background:rgba(24,28,97,.3);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+    .bar-over-hero:not(.bar-sub-clear):has(#hero:not(.step2)) .top:not(:has(.gnb.open)):has(.has-sub:hover)::before{background:rgba(24,28,97,.7)}
+  }
+}
 @media(prefers-reduced-motion:reduce){.immersive .topbar{transition:none}}

@@ -138,7 +138,7 @@
     }, 6000);
   }
 
-  // 메인 첫 화면 몰입 모드: 첫 화면·검색 장면에서는 위 띠와 메뉴를 숨기고, 아래 내용이 보이기 시작하면 내려옴
+  // 메인 첫 화면 몰입 모드: 첫 화면(슬라이드)에서는 위 띠와 메뉴를 숨기고, 검색 장면부터 내려옴
   const topbar = $('#topbar');
   const heroBox = $('#hero');
   if (topbar && heroBox && document.documentElement.classList.contains('js-hero')) {
@@ -148,8 +148,22 @@
     // 키보드(Tab)로 메뉴 안에 있을 때만 첫 화면에서도 보이게 함
     let kbInBar = false;
     const updBar = () => {
-      const below = heroBox.getBoundingClientRect().bottom <= window.innerHeight + 2;
+      // 첫 화면에서 한 번 내려 "무엇을 찾으시나요?" 장면이 되면(첫 화면 효과와 같은 기준 15%) 메뉴가 내려옴
+      const hr = heroBox.getBoundingClientRect();
+      const stageH = $('.hero-stage', heroBox).offsetHeight;
+      const p = -hr.top / Math.max(1, heroBox.offsetHeight - stageH);
+      const below = p > 0.15 || hr.bottom <= window.innerHeight + 2;
       root.classList.toggle('bar-on', below || kbInBar);
+      // 메뉴 아래에 아직 첫 화면 사진이 있으면 남색 메뉴, 더 내려가면 흰색 반투명 메뉴
+      root.classList.toggle('bar-over-hero', heroBox.getBoundingClientRect().bottom > topbar.offsetHeight);
+      // 펼침 판(최대 약 230px) 아래에 흰 검색창이나 첫 화면 아래 흰 바탕이 없을 때만 판도 메뉴처럼 더 투명하게
+      const subEnd = topbar.offsetHeight + 230;
+      // 검색창은 나타날 때 아래에서 올라오므로(transform) 움직임이 끝난 자리로 계산
+      const stage = $('.hero-stage', heroBox);
+      let findTop = 0;
+      for (let el = $('.hero-find .search', heroBox); el && el !== stage; el = el.offsetParent) findTop += el.offsetTop;
+      findTop += stage.getBoundingClientRect().top;
+      root.classList.toggle('bar-sub-clear', p > 0.15 && hr.bottom > subEnd && findTop > subEnd);
     };
     window.addEventListener('scroll', updBar, { passive: true });
     window.addEventListener('resize', updBar);
