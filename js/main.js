@@ -83,6 +83,79 @@
     });
   }
 
+  // 첫 화면 슬라이드: 화살표·점·옆으로 밀기로 넘기고, 6초마다 자동으로 넘어감 (멈춤 버튼, 검색 장면에서는 멈춤)
+  const slider = $('.hero-slides');
+  if (slider) {
+    const slides = $$('.slide', slider);
+    const dots = $$('.sl-dots button', slider);
+    const pauseBtn = $('.sl-pause', slider);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = 0;
+    let paused = reduce;   // 움직임 줄이기 설정이면 자동으로 넘기지 않음
+    let hold = false;      // 마우스를 올리거나 키보드로 안에 있을 때는 잠시 멈춤
+    document.documentElement.classList.add('js-slides');
+    const go = (i) => {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        s.classList.toggle('is-on', k === cur);
+        s.setAttribute('aria-hidden', k !== cur);
+        $$('a,button', s).forEach((a) => { a.tabIndex = k === cur ? 0 : -1; });
+      });
+      dots.forEach((d, k) => d.setAttribute('aria-current', k === cur));
+    };
+    const setPaused = (p) => {
+      paused = p;
+      pauseBtn.classList.toggle('paused', p);
+      pauseBtn.setAttribute('aria-label', p ? '자동 넘김 다시 시작' : '자동 넘김 멈추기');
+    };
+    $('.sl-arrow.prev', slider).addEventListener('click', () => go(cur - 1));
+    $('.sl-arrow.next', slider).addEventListener('click', () => go(cur + 1));
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+    pauseBtn.addEventListener('click', () => setPaused(!paused));
+    slider.addEventListener('mouseenter', () => { hold = true; });
+    slider.addEventListener('mouseleave', () => { hold = false; });
+    slider.addEventListener('focusin', () => { hold = true; });
+    slider.addEventListener('focusout', () => { hold = false; });
+    // 휴대폰: 옆으로 밀면 넘어감 (위아래로 내리는 건 그대로 검색 장면으로)
+    let sx = null, sy = 0;
+    slider.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    slider.addEventListener('touchend', (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+      sx = null;
+    });
+    slider.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') go(cur + 1);
+      else if (e.key === 'ArrowLeft') go(cur - 1);
+    });
+    setPaused(paused);
+    go(0);
+    setInterval(() => {
+      const heroEl = $('#hero');
+      if (paused || hold || document.hidden || (heroEl && heroEl.classList.contains('step2'))) return;
+      go(cur + 1);
+    }, 6000);
+  }
+
+  // 메인 첫 화면 몰입 모드: 첫 화면·검색 장면에서는 위 띠와 메뉴를 숨기고, 아래 내용이 보이기 시작하면 내려옴
+  const topbar = $('#topbar');
+  const heroBox = $('#hero');
+  if (topbar && heroBox && document.documentElement.classList.contains('js-hero')) {
+    const root = document.documentElement;
+    root.classList.add('immersive');
+    const updBar = () => {
+      const below = heroBox.getBoundingClientRect().bottom <= window.innerHeight + 2;
+      root.classList.toggle('bar-on', below || topbar.contains(document.activeElement));
+    };
+    window.addEventListener('scroll', updBar, { passive: true });
+    window.addEventListener('resize', updBar);
+    // 키보드로 메뉴에 들어오면 바로 보이게
+    topbar.addEventListener('focusin', (e) => { let kb = true; try { kb = e.target.matches(':focus-visible'); } catch (err) {} if (kb) root.classList.add('bar-on'); });
+    topbar.addEventListener('focusout', () => setTimeout(updBar, 0));
+    updBar();
+  }
+
   /* 1) 상단 메뉴 - ☰ 메뉴 열고 닫기 + 대분류별 펼침 메뉴 (마우스·터치·키보드) */
   const menuBtn = $('.menu-btn');
   const gnb = $('.gnb');
