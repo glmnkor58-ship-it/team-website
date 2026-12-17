@@ -144,15 +144,27 @@
   if (topbar && heroBox && document.documentElement.classList.contains('js-hero')) {
     const root = document.documentElement;
     root.classList.add('immersive');
+    // 마우스로 메뉴를 눌렀거나 '맨 위로' 버튼이 로고에 초점을 줘도, 첫 화면으로 올라오면 메뉴는 숨김.
+    // 키보드(Tab)로 메뉴 안에 있을 때만 첫 화면에서도 보이게 함
+    let kbInBar = false;
     const updBar = () => {
       const below = heroBox.getBoundingClientRect().bottom <= window.innerHeight + 2;
-      root.classList.toggle('bar-on', below || topbar.contains(document.activeElement));
+      root.classList.toggle('bar-on', below || kbInBar);
     };
     window.addEventListener('scroll', updBar, { passive: true });
     window.addEventListener('resize', updBar);
-    // 키보드로 메뉴에 들어오면 바로 보이게
-    topbar.addEventListener('focusin', (e) => { let kb = true; try { kb = e.target.matches(':focus-visible'); } catch (err) {} if (kb) root.classList.add('bar-on'); });
-    topbar.addEventListener('focusout', () => setTimeout(updBar, 0));
+    topbar.addEventListener('focusin', (e) => {
+      let kb = false;
+      try { kb = e.target.matches(':focus-visible'); } catch (err) {}
+      kbInBar = kb;
+      updBar();
+    });
+    topbar.addEventListener('focusout', () => setTimeout(() => {
+      if (!topbar.contains(document.activeElement)) kbInBar = false;
+      updBar();
+    }, 0));
+    // 메뉴를 마우스로 누르면 키보드 표시는 끔
+    topbar.addEventListener('pointerdown', () => { kbInBar = false; });
     updBar();
   }
 
