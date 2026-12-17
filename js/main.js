@@ -185,13 +185,15 @@
       }
       list.dispatchEvent(new CustomEvent('tabchange', { detail: h }));
     };
-    tabs.forEach((t, i) => {
+    tabs.forEach((t) => {
       t.addEventListener('click', () => show(t, 'push'));
       t.addEventListener('keydown', (e) => {
-        const n = e.key === 'ArrowRight' ? tabs[(i + 1) % tabs.length]
-          : e.key === 'ArrowLeft' ? tabs[(i - 1 + tabs.length) % tabs.length]
-          : e.key === 'Home' ? tabs[0]
-          : e.key === 'End' ? tabs[tabs.length - 1] : null;
+        const vis = tabs.filter((x) => !x.hidden);   // 숨긴 탭(문의 쪽 화면에 따라)은 건너뜀
+        const k = vis.indexOf(t);
+        const n = e.key === 'ArrowRight' ? vis[(k + 1) % vis.length]
+          : e.key === 'ArrowLeft' ? vis[(k - 1 + vis.length) % vis.length]
+          : e.key === 'Home' ? vis[0]
+          : e.key === 'End' ? vis[vis.length - 1] : null;
         if (!n) return;
         e.preventDefault();
         n.focus();
@@ -418,14 +420,40 @@
   if (form) {
     const typeSel = $('#f-type');
     const done = $('#done');
-    // 문의 유형 탭과 폼 연결
+    // 주소에 따라 두 화면으로 나눔
+    //  견적 문의 (#quote, #airreka, # 없음): 탭 줄 없이 견적 양식만
+    //  협약 안내 (#partners, #partner): '협약사 찾기'·'협약 문의' 탭만, 견적 전용 항목은 숨김
     const tl = $('#ask-tabs');
+    const h1 = $('.ask-h');
+    const PH = {
+      '견적 문의': { org: '예: OO아파트 관리사무소', msg: '예: 15층 아파트 옥상에서 비가 오면 꼭대기 층 천장에 물이 샙니다. 우레탄 방수는 5년 전에 했습니다.' },
+      '협약 문의': { org: '예: OO건설', msg: '예: 시공 지역, 주로 하는 공사, 협약을 원하는 공법 등을 적어 주세요.' },
+    };
+    let screen = null;
     const setType = (hash) => {
-      typeSel.value = hash === 'partner' ? '협약 문의' : '견적 문의';
+      const partnerScreen = hash === 'partners' || hash === 'partner';
+      const next = partnerScreen ? 'partner' : 'quote';
+      if (tl) tl.hidden = !partnerScreen;
+      if ($('#t-quote')) $('#t-quote').hidden = true;
+      if (h1) h1.textContent = partnerScreen ? '협약 안내' : '견적 문의';
+      document.title = (partnerScreen ? '협약 안내' : '견적 문의') + ' · ㈜펜테크';
+      typeSel.value = partnerScreen ? '협약 문의' : '견적 문의';
       form.dataset.type = typeSel.value;
       $$('.only-quote').forEach((el) => { el.hidden = typeSel.value !== '견적 문의'; });
+      $$('.only-partner').forEach((el) => { el.hidden = typeSel.value !== '협약 문의'; });
+      $('#f-org').placeholder = PH[typeSel.value].org;
+      $('#f-msg').placeholder = PH[typeSel.value].msg;
       const btn = $('button[type=submit]', form);
       if (btn) btn.textContent = typeSel.value === '협약 문의' ? '협약 문의 남기기' : '견적 문의 남기기';
+      // 다른 화면으로 옮기면, 앞 화면에서 접수 확인까지 끝낸 양식은 새 양식으로 돌려놓음
+      if (screen && screen !== next && !done.hidden) {
+        form.reset();
+        $$('.bad', form).forEach((el) => { el.classList.remove('bad'); el.removeAttribute('aria-invalid'); });
+        $$('.err', form).forEach((el) => { el.textContent = ''; });
+        form.hidden = false;
+        done.hidden = true;
+      }
+      screen = next;
     };
     if (tl) {
       tl.addEventListener('tabchange', (e) => setType(e.detail));
