@@ -570,3 +570,70 @@ body:has(.to-top.show) .quick .q-tel{margin-right:64px;margin-bottom:4px}
 /* 바닥글 맨 아래가 고정 버튼(맨 위로 + 상담 칸)에 가리지 않게 */
 .foot{padding-bottom:220px}
 @media(max-width:860px){.foot{padding-bottom:196px}}
+
+/* ===== 첫 화면 슬라이드 (에어레카 행사 → 슬로건 → 공법) =====
+   화살표·점·자동 넘김으로 옆으로 바뀌고, 아래로 내리면 "무엇을 찾으시나요?" 검색으로 바뀜 */
+.hero-slides{overflow:hidden}
+.slide{position:relative;display:flex;align-items:center;text-align:center;min-height:min(78vh,640px);color:#fff}
+.slide-bg{position:absolute;inset:0;background:var(--img) center/cover no-repeat;filter:blur(3px) saturate(1.1);transform:scale(1.08)}
+.slide::after{content:"";position:absolute;inset:0;pointer-events:none}
+.s-event::after{background:linear-gradient(115deg,rgba(9,12,66,.96) 0%,rgba(24,28,97,.86) 48%,rgba(14,110,150,.62) 100%)}
+.s-brand::after{background:linear-gradient(115deg,rgba(9,12,66,.95) 0%,rgba(24,28,97,.84) 55%,rgba(22,115,214,.5) 100%)}
+.s-tech::after{background:linear-gradient(115deg,rgba(9,12,66,.95) 0%,rgba(24,28,97,.86) 50%,rgba(40,120,90,.55) 100%)}
+.slide .mark{position:absolute;z-index:1;left:max(20px,4vw);bottom:clamp(84px,13vh,130px);margin:0;font-weight:900;font-size:clamp(56px,11vw,168px);line-height:1;letter-spacing:-.01em;color:transparent;-webkit-text-stroke:2px rgba(143,194,255,.45);white-space:nowrap;pointer-events:none}
+.hero-slides .slide-in{min-height:0;display:block;position:relative;z-index:2;width:100%;padding-top:clamp(48px,8vh,90px);padding-bottom:clamp(110px,16vh,150px)}
+.slide h1,.slide h2{font-size:clamp(38px,6.2vw,88px);font-weight:900;line-height:1.18;letter-spacing:-.02em;margin:0 auto 22px;max-width:none}
+.slide .sub{font-size:clamp(19px,2.1vw,26px);font-weight:700;color:#8fc2ff;margin:0 0 18px}
+.slide .lead{color:#e3e7ff;font-size:clamp(18px,1.7vw,22px);margin:0 auto;max-width:38em}
+.slide .acts{justify-content:center;display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.slide .pill{display:inline-block;background:#ffd23f;color:var(--navy);font-size:.8em;padding:3px 12px;border-radius:999px;margin-right:6px;vertical-align:2px}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.75)}
+.btn.ghost:hover{background:rgba(255,255,255,.14)}
+.btn.play span{font-size:.85em;margin-right:4px}
+/* 화살표·점·멈춤 */
+.sl-arrow,.sl-ctrl{display:none}
+.js-slides .sl-arrow{display:block;position:absolute;z-index:3;top:50%;width:56px;height:56px;margin-top:-28px;border:0;background:none;cursor:pointer;opacity:.75}
+.js-slides .sl-arrow:hover,.js-slides .sl-arrow:focus-visible{opacity:1}
+.sl-arrow::before{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;border:solid #fff;border-width:0 0 2px 2px}
+.sl-arrow.prev{left:max(8px,2vw)}.sl-arrow.prev::before{transform:translate(-30%,-50%) rotate(45deg)}
+.sl-arrow.next{right:max(8px,2vw)}.sl-arrow.next::before{transform:translate(-70%,-50%) rotate(-135deg)}
+.js-slides .sl-ctrl{display:flex;align-items:center;gap:14px;position:absolute;z-index:3;left:50%;bottom:clamp(58px,8vh,74px);transform:translateX(-50%)}
+.sl-dots{display:flex;gap:10px}
+.sl-dots button{width:12px;height:12px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.45);cursor:pointer;transition:width .3s,background .3s}
+.sl-dots button[aria-current=true]{width:36px;background:#fff}
+.sl-pause{width:28px;height:28px;border:0;border-left:1px solid rgba(255,255,255,.4);background:none;cursor:pointer;position:relative;padding:0 0 0 14px}
+.sl-pause::before,.sl-pause::after{content:"";position:absolute;top:7px;width:4px;height:14px;background:#fff}
+.sl-pause::before{left:16px}.sl-pause::after{left:24px}
+.sl-pause.paused::after{display:none}
+.sl-pause.paused::before{left:17px;top:7px;width:0;height:0;background:none;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff}
+/* 스크립트가 켜져 있을 때: 한 장씩 겹쳐서 바뀜 */
+.js-hero .hero-slides{align-items:stretch}
+.js-slides .slide{position:absolute;inset:0;min-height:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
+.js-slides .slide.is-on{opacity:1;visibility:visible;transition:opacity .8s ease}
+.js-slides .slide.is-on .slide-bg{animation:slideZoom 9s ease-out both}
+.js-slides .slide .slide-in>*{transform:translateY(24px);opacity:0;transition:transform .7s ease,opacity .7s ease}
+.js-slides .slide.is-on .slide-in>*{transform:none;opacity:1}
+.js-slides .slide.is-on .slide-in>*:nth-child(2){transition-delay:.12s}
+.js-slides .slide.is-on .slide-in>*:nth-child(3){transition-delay:.24s}
+.js-slides .slide.is-on .slide-in>*:nth-child(4){transition-delay:.36s}
+@keyframes slideZoom{from{transform:scale(1.16)}to{transform:scale(1.06)}}
+.js-hero .hero .scroll-hint{bottom:16px}
+@media(max-width:700px){
+  .slide h1,.slide h2{font-size:clamp(32px,9vw,44px)}
+  .slide .mark{bottom:120px;opacity:.6}
+  .js-slides .sl-arrow{width:40px;height:40px;margin-top:-20px}
+  .sl-arrow::before{width:18px;height:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .js-slides .slide,.js-slides .slide .slide-in>*{transition:none}
+  .js-slides .slide.is-on .slide-bg{animation:none}
+}
+
+/* ===== 메인 첫 화면 몰입 모드 =====
+   슬라이드와 "무엇을 찾으시나요?"까지는 화면을 꽉 채우고, 아래 내용이 보이기 시작하면 위에 무료 진단 띠와 메뉴가 내려옴 */
+.immersive .topbar{position:fixed;top:0;left:0;right:0;z-index:60;transform:translateY(-105%);transition:transform .45s ease,box-shadow .45s}
+.immersive.bar-on .topbar{transform:none;box-shadow:0 6px 20px rgba(0,0,0,.14)}
+.immersive .topbar .top{position:relative}
+.js-hero.immersive .hero-stage{top:0;height:100vh;min-height:520px}
+@supports(height:100svh){.js-hero.immersive .hero-stage{height:100svh}}
+@media(prefers-reduced-motion:reduce){.immersive .topbar{transition:none}}
