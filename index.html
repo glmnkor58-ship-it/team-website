@@ -46,7 +46,7 @@
           <button type="button" class="sub-btn" aria-expanded="false" aria-controls="sub-cases" aria-label="시공사례 하위 메뉴"></button>
           <div class="sub" id="sub-cases">
             <div class="sub-in">
-              <p class="sub-head"><strong>시공사례</strong><span>실제 현장으로 확인하세요</span></p>
+              <p class="sub-head"><strong>시공사례</strong><span>현장에서 검증된 시공 실적</span></p>
               <ul>
                 <li><a href="cases.html#roof">지붕</a></li>
                 <li><a href="cases.html#wall">외벽</a></li>
@@ -91,7 +91,7 @@
           <button type="button" class="sub-btn" aria-expanded="false" aria-controls="sub-support" aria-label="고객지원 하위 메뉴"></button>
           <div class="sub" id="sub-support">
             <div class="sub-in">
-              <p class="sub-head"><strong>고객지원</strong><span>궁금한 점을 빠르게 해결하세요</span></p>
+              <p class="sub-head"><strong>고객지원</strong><span>문의와 답변을 한곳에서</span></p>
               <ul>
                 <li><a href="faq.html#faq">자주 묻는 질문</a></li>
                 <li><a href="faq.html#download">자료 다운로드</a></li>
@@ -143,7 +143,7 @@
         <div class="wrap slide-in">
           <p class="sub">지붕 · 외벽 · 바닥</p>
           <h2>특허 13건의 공법으로<br>건물을 지킵니다</h2>
-          <p class="lead">루프가드 · 월터가드 · 펜터가드, 부위에 맞는 공법을 골라 시공합니다.</p>
+          <p class="lead">루프가드 · 월터가드 · 펜터가드, 부위에 맞는 공법을 선택해 시공합니다.</p>
           <div class="acts">
             <a class="btn main" href="tech.html">공법 보기</a>
           </div>
@@ -165,50 +165,56 @@
           <input type="search" id="site-q" name="q" placeholder="예: 옥상 누수, 외벽 균열, 주차장 냄새">
           <button class="btn main" type="submit">찾기</button>
         </form>
-        <p class="keys">많이 찾는 말
-          <a href="faq.html?q=누수">누수</a>
-          <a href="faq.html?q=균열">외벽 균열</a>
-          <a href="faq.html?q=주차장">주차장</a>
-          <a href="faq.html?q=시공">시공 기간</a>
-        </p>
+        <nav class="symptoms" aria-label="증상별 공법 찾기">
+          <p class="sym-label">증상별 공법 찾기</p>
+          <a href="tech.html#roof"><span class="sym-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M12 13c-1.3 1.6-2 2.7-2 3.6a2 2 0 0 0 4 0c0-.9-.7-2-2-3.6z"/></svg></span><span class="sym-t"><b>옥상·지붕 누수</b><small>루프가드</small></span></a>
+          <a href="tech.html#wall"><span class="sym-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v6M15 9v6M9 15v6"/><path d="M13 4l-2 4 2 3-2 3 1 3"/></svg></span><span class="sym-t"><b>외벽 균열</b><small>월터가드</small></span></a>
+          <a href="tech.html#floor"><span class="sym-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M5 16l1.5-5h11L19 16z"/><circle cx="8" cy="17.5" r="1.5"/><circle cx="16" cy="17.5" r="1.5"/><path d="M9 8l3-4 3 4"/></svg></span><span class="sym-t"><b>주차장 바닥 손상</b><small>펜터가드 외 2종</small></span></a>
+        </nav>
       </div>
     </div>
-    <a class="scroll-hint" href="#find">아래로 내려 보세요 ↓</a>
+    <a class="scroll-hint" href="#find">SCROLL ↓</a>
   </div>
 </section>
 
 <section class="lanes-band" aria-labelledby="lanes-h">
   <div class="wrap lanes-head reveal">
     <span class="kicker">펜테크가 하는 일</span>
-    <h2 id="lanes-h">지붕 · 외벽 · 바닥, 문제가 생긴 곳을 누르세요</h2>
+    <h2 id="lanes-h">지붕 · 외벽 · 바닥, 부위별 전문 공법</h2>
   </div>
   <div class="lanes">
-    <a class="lane" href="tech.html#roof" style="--img:url(../images/roof-samcheok.jpg)">
+    <div class="lane" style="--img:url(../images/roof-samcheok.jpg)">
       <span class="where">지붕·옥상</span>
-      <h3>루프가드</h3>
+      <h3><a class="lane-link" href="tech.html#roof">루프가드</a></h3>
       <p>옥상 누수, 균열, 방수층 들뜸이 반복될 때</p>
-      <span class="more">+ 자세히 보기</span>
-    </a>
-    <a class="lane" href="tech.html#wall" style="--img:url(../images/wall-dmc.jpg)">
+      <span class="lane-btns"><span class="more" aria-hidden="true">+ 자세히 보기</span><a class="lane-quote" href="contact.html?part=roof#quote">이 공법으로 견적 문의</a></span>
+    </div>
+    <div class="lane" style="--img:url(../images/wall-dmc.jpg)">
       <span class="where">외벽</span>
-      <h3>월터가드</h3>
+      <h3><a class="lane-link" href="tech.html#wall">월터가드</a></h3>
       <p>외벽 균열, 빗물 침투, 도장 들뜸이 걱정될 때</p>
-      <span class="more">+ 자세히 보기</span>
-    </a>
-    <a class="lane" href="tech.html#floor" style="--img:url(../images/floor-parking.jpg)">
+      <span class="lane-btns"><span class="more" aria-hidden="true">+ 자세히 보기</span><a class="lane-quote" href="contact.html?part=wall#quote">이 공법으로 견적 문의</a></span>
+    </div>
+    <div class="lane" style="--img:url(../images/floor-parking.jpg)">
       <span class="where">바닥·주차장</span>
-      <h3>펜터가드 외 2종</h3>
+      <h3><a class="lane-link" href="tech.html#floor">펜터가드 외 2종</a></h3>
       <p>지하주차장 분진, 타이어 자국, 미끄럼이 문제일 때</p>
-      <span class="more">+ 자세히 보기</span>
-    </a>
+      <span class="lane-btns"><span class="more" aria-hidden="true">+ 자세히 보기</span><a class="lane-quote" href="contact.html?part=floor#quote">이 공법으로 견적 문의</a></span>
+    </div>
   </div>
 </section>
 
 <section class="band navy" aria-labelledby="proof-h">
   <div class="wrap reveal">
     <span class="kicker">믿고 맡길 수 있는 근거</span>
-    <h2 id="proof-h">특허와 인증으로 증명하는 기술</h2>
+    <h2 id="proof-h">숫자와 특허로 증명하는 기술</h2>
     <p class="lead">13건의 특허를 바탕으로 한 루프가드·차열방수·외벽방수도장 기술로 노후 건축물을 되살립니다.</p>
+    <div class="stats" role="list" aria-label="숫자로 보는 펜테크 기술">
+      <a role="listitem" href="tech.html#roof"><b><span class="num">618</span><small>%</small></b><span>방수층이 끊어지기 전까지 늘어나는 비율</span><em>루프가드 중도 · 기준 300% 이상</em></a>
+      <a role="listitem" href="tech.html#roof"><b><span class="num">10</span><small>년 이상</small></b><span>복합 시트 공법의 내구성</span><em>일반 우레탄 방수는 3~5년</em></a>
+      <a role="listitem" href="tech.html#roof"><b><span class="num">약 15</span><small>℃</small></b><span>차열 상도를 칠한 지붕의 표면 온도 차이</span><em>열화상 카메라 비교 시험</em></a>
+      <a role="listitem" href="tech.html#wall"><b><span class="num">500</span><small>시간</small></b><span>촉진 내후성 시험 뒤에도 이상 없음</span><em>월터가드 시험성적 · 모든 항목 합격</em></a>
+    </div>
     <div class="proof">
       <a href="about.html#history"><b>2007년</b><span>㈜펜테크 설립</span></a>
       <a href="about.html#cert"><b>특허 13건</b><span>방수 공법과 건물 외관 검사</span></a>
@@ -235,11 +241,11 @@
 <section class="band soft" aria-labelledby="tv-h">
   <div class="wrap reveal">
     <span class="kicker">유튜브 옥상남TV</span>
-    <h2 id="tv-h">자주 묻는 문제, 영상으로 먼저 보세요</h2>
+    <h2 id="tv-h">자주 묻는 문제를 현장 영상으로 설명합니다</h2>
     <p class="lead">대표가 직접 현장에서 누수 원인과 시공 과정을 설명합니다.</p>
     <div class="videos" id="video-picks"></div>
     <div class="channel">
-      <p><b>옥상남TV 채널</b> 현장 영상을 계속 올리고 있습니다. <a href="cases.html#tv">문제별 영상 더 보기</a></p>
+      <p><b>옥상남TV 채널</b> 현장 영상을 꾸준히 공개하고 있습니다. <a href="cases.html#tv">문제별 영상 더 보기</a></p>
       <a class="btn main" href="https://www.youtube.com/@roofmanTV" target="_blank" rel="noopener">▶ 유튜브 채널 바로가기</a>
     </div>
   </div>
@@ -261,7 +267,7 @@
 <section class="cta">
   <div class="wrap">
     <div>
-      <h2>우리 건물, 어디부터 손봐야 할까요?</h2>
+      <h2>건물 보수, 진단부터 펜테크와 함께하십시오</h2>
       <p>지붕·외벽·바닥 어디든 상태를 알려주시면 맞는 공법을 안내해 드립니다.</p>
     </div>
     <div class="acts">
@@ -331,7 +337,7 @@
       </div>
       <a href="contact.html#partner">협약 문의</a>
     </div>
-    <p class="copy">Copyright 펜테크. All rights reserved. · 이 사이트는 pentech.kr에 공개된 자료로 만든 대학 수업 과제용 개편안입니다.</p>
+    <p class="copy">Copyright 펜테크. All rights reserved.</p>
   </div>
 </footer>
 <button type="button" class="to-top" aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>

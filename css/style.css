@@ -790,3 +790,64 @@ body:has(.to-top.show) .quick .q-tel{margin-right:64px;margin-bottom:4px}
   .js-rg3d .rg3d-stage{position:static}
 }
 @media(prefers-reduced-motion:reduce){.rg-layer,.rg3d-scene{transition:none}}
+
+/* ===== 증상으로 바로 찾기 (첫 화면 검색 아래) ===== */
+.symptoms{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px auto 0;max-width:860px}
+.symptoms .sym-label{flex-basis:100%;margin:0 0 2px;color:#cfd4f5;font-size:16px;font-weight:700}
+.symptoms a{flex:1 1 220px;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;text-align:left;transition:background .2s,transform .2s}
+.symptoms a:hover,.symptoms a:focus-visible{background:rgba(255,255,255,.26);transform:translateY(-2px)}
+.symptoms .sym-ico{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#fff;color:var(--navy)}
+.symptoms .sym-ico svg{width:26px;height:26px}
+.symptoms .sym-t{display:flex;flex-direction:column;line-height:1.3}
+.symptoms .sym-t b{font-size:18px}
+.symptoms .sym-t small{font-size:15px;color:#cfd4f5}
+@media(max-width:860px){.symptoms{gap:8px}.symptoms a{flex-basis:100%;padding:8px 14px 8px 8px}.symptoms .sym-ico{width:40px;height:40px}}
+
+/* ===== 공법 칸: 칸 전체는 공법 소개로, 아래 버튼은 그 공법이 체크된 견적 문의로 ===== */
+.lane h3{position:static}
+.lane-link{color:inherit;text-decoration:none}
+.lane-link::after{content:"";position:absolute;inset:0;z-index:1}
+.lane:focus-within{flex-grow:1.5}
+.lane:has(.lane-link:focus-visible){outline:3px solid #8fc2ff;outline-offset:-3px}
+.lane-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lane-quote{position:relative;z-index:2;display:inline-flex;align-items:center;min-height:44px;padding:6px 20px;border-radius:999px;background:#fff;color:var(--navy);font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:background .2s,transform .2s}
+.lane-quote:hover,.lane-quote:focus-visible{background:#e8f1ff;transform:translateY(-2px)}
+
+/* ===== 숫자로 보는 기술 (근거 띠 안) ===== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0 22px}
+.stats a{display:flex;flex-direction:column;gap:6px;padding:22px 20px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none;transition:background .2s}
+.stats a:hover,.stats a:focus-visible{background:rgba(255,255,255,.15)}
+.stats b{display:flex;align-items:baseline;gap:4px;font-size:clamp(44px,5vw,64px);font-weight:900;line-height:1;color:#fff;letter-spacing:-.02em}
+.stats b small{font-size:.38em;font-weight:800;color:#8fc2ff;letter-spacing:0}
+.stats a>span{font-size:18px;font-weight:700;line-height:1.4}
+.stats em{font-style:normal;font-size:15px;color:#cfd4f5}
+@media(max-width:1080px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.stats{grid-template-columns:1fr}}
+
+/* ===== 오른쪽 아래 상담·전화 버튼 크게 ===== */
+.quick .ico{width:54px;height:54px}
+.quick .ico svg{width:27px;height:27px}
+.quick .q-ask{gap:12px;padding:6px 26px 6px 6px;font-size:21px}
+.quick .q-tel{width:58px;height:58px}
+.quick .q-tel .ico{width:46px;height:46px}
+.quick .q-tel .ico svg{width:23px;height:23px}
+.to-top{bottom:100px;width:58px;height:58px}
+body:has(.to-top.show) .quick .q-tel{margin-right:70px;margin-bottom:6px}
+@media(max-width:860px){
+  .quick .ico{width:46px;height:46px}
+  .quick .ico svg{width:24px;height:24px}
+  .quick .q-ask{font-size:18px;padding:4px 20px 4px 4px}
+  .quick .q-tel{width:52px;height:52px}
+  .quick .q-tel .ico{width:42px;height:42px}
+  .to-top{bottom:82px;width:52px;height:52px}
+  body:has(.to-top.show) .quick .q-tel{margin-right:62px;margin-bottom:2px}
+}
+
+/* ===== 문의서 위 전화 상담 칸 ===== */
+.tel-box{display:inline-flex;align-items:center;gap:14px;margin:0 0 26px;padding:12px 24px 12px 12px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--navy);text-decoration:none;box-shadow:0 4px 14px rgba(24,28,97,.08);transition:background .2s,border-color .2s}
+.tel-box:hover,.tel-box:focus-visible{background:var(--sky);border-color:var(--blue)}
+.tel-box .tel-ico{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff}
+.tel-box .tel-ico svg{width:24px;height:24px}
+.tel-box .tel-t{display:flex;flex-direction:column;line-height:1.2}
+.tel-box small{font-size:15px;color:var(--sub);font-weight:700}
+.tel-box b{font-size:26px;font-weight:900;letter-spacing:.01em}

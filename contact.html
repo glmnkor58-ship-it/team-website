@@ -45,7 +45,7 @@
           <button type="button" class="sub-btn" aria-expanded="false" aria-controls="sub-cases" aria-label="시공사례 하위 메뉴"></button>
           <div class="sub" id="sub-cases">
             <div class="sub-in">
-              <p class="sub-head"><strong>시공사례</strong><span>실제 현장으로 확인하세요</span></p>
+              <p class="sub-head"><strong>시공사례</strong><span>현장에서 검증된 시공 실적</span></p>
               <ul>
                 <li><a href="cases.html#roof">지붕</a></li>
                 <li><a href="cases.html#wall">외벽</a></li>
@@ -90,7 +90,7 @@
           <button type="button" class="sub-btn" aria-expanded="false" aria-controls="sub-support" aria-label="고객지원 하위 메뉴"></button>
           <div class="sub" id="sub-support">
             <div class="sub-in">
-              <p class="sub-head"><strong>고객지원</strong><span>궁금한 점을 빠르게 해결하세요</span></p>
+              <p class="sub-head"><strong>고객지원</strong><span>문의와 답변을 한곳에서</span></p>
               <ul>
                 <li><a href="faq.html#faq">자주 묻는 질문</a></li>
                 <li><a href="faq.html#download">자료 다운로드</a></li>
@@ -116,8 +116,9 @@
     </div>
 
     <div id="p-ask" role="tabpanel">
-      <p class="lead only-partner" hidden>펜테크와 함께할 협약사를 모집합니다. 회사 정보와 문의 내용을 남겨 주세요.</p>
-      <p class="lead only-quote">건물 상태를 간단히 적어 주시면 맞는 공법과 견적을 안내해 드립니다. 급하시면 <a href="tel:1599-7041"><b>1599-7041</b></a>로 전화 주세요.</p>
+      <p class="lead only-partner" hidden>펜테크와 함께할 협약사를 모집합니다. 회사 정보와 문의 내용을 남겨 주십시오.</p>
+      <p class="lead only-quote">건물 상태를 남겨 주시면 맞는 공법과 견적을 안내해 드립니다.</p>
+      <a class="tel-box" href="tel:1599-7041"><span class="tel-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></span><span class="tel-t"><small>전화 상담</small><b>1599-7041</b></span></a>
       <form class="form" id="ask-form" novalidate>
         <input type="hidden" id="f-type" value="견적 문의">
 
@@ -143,13 +144,13 @@
         </div>
 
         <fieldset class="full only-quote">
-          <legend>공사가 필요한 곳 <span class="note">(여러 개 고를 수 있어요)</span></legend>
+          <legend>공사 부위 <span class="note">(중복 선택 가능)</span></legend>
           <div class="checks">
             <label><input type="checkbox" name="part" value="지붕·옥상"> 지붕·옥상</label>
             <label><input type="checkbox" name="part" value="외벽"> 외벽</label>
             <label><input type="checkbox" name="part" value="바닥·주차장"> 바닥·주차장</label>
             <label><input type="checkbox" name="part" value="외벽 진단" id="f-part-airreka"> 외벽 무료 진단(에어레카)</label>
-            <label><input type="checkbox" name="part" value="잘 모르겠음"> 잘 모르겠어요</label>
+            <label><input type="checkbox" name="part" value="잘 모르겠음"> 상담 후 결정</label>
           </div>
         </fieldset>
 
@@ -166,13 +167,12 @@
 
         <div class="full">
           <button class="btn main" type="submit" style="width:100%">문의 남기기</button>
-          <p class="note" style="margin-top:10px">과제용 양식입니다. 입력 확인만 하고 실제로 보내지는 않습니다.</p>
         </div>
       </form>
 
       <div class="done" id="done" hidden>
-        <h3 tabindex="-1">입력이 확인되었습니다</h3>
-        <p>아래 내용으로 문의가 접수되는 화면입니다. 실제 사이트라면 담당자가 연락드립니다.</p>
+        <h3 tabindex="-1">문의 내용 확인</h3>
+        <p>입력하신 내용은 아래와 같습니다.</p>
         <ul id="done-list"></ul>
         <button class="btn line" type="button" id="again" style="color:var(--navy)">새 문의 작성</button>
       </div>
@@ -297,7 +297,7 @@
         </table>
       </div>
       <p class="note" style="margin-top:12px">출처: <a href="https://www.pentech.kr/kor/partner/list.html" target="_blank" rel="noopener">pentech.kr 협력기업 › 협약사 리스트</a></p>
-      <p>펜테크와 협약을 원하시면 <a href="#partner">협약 문의</a>를 남겨 주세요.</p>
+      <p>펜테크와의 협약을 원하시면 <a href="#partner">협약 문의</a>를 남겨 주십시오.</p>
     </div>
   </div>
 </section>
@@ -364,7 +364,7 @@
       </div>
       <a href="contact.html#partner">협약 문의</a>
     </div>
-    <p class="copy">Copyright 펜테크. All rights reserved. · 이 사이트는 pentech.kr에 공개된 자료로 만든 대학 수업 과제용 개편안입니다.</p>
+    <p class="copy">Copyright 펜테크. All rights reserved.</p>
   </div>
 </footer>
 <button type="button" class="to-top" aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>

@@ -40,6 +40,19 @@
   }
 
   // 스크롤해서 화면에 들어오면 부드럽게 나타나기
+  // 숫자로 보는 기술: 화면에 보이면 0에서 목표 숫자까지 올라감 (글자는 원래 HTML에 그대로 있음)
+  const nums = $$('.stats .num');
+  if (nums.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const run = (el) => {
+      const m = el.textContent.match(/^(\D*)(\d+)(.*)$/); if (!m) return;
+      const to = +m[2], t0 = performance.now();
+      const tick = (t) => { const k = Math.min(1, (t - t0) / 1200); el.textContent = m[1] + Math.round(to * (1 - Math.pow(1 - k, 3))) + m[3]; if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    };
+    const nio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { nio.unobserve(e.target); run(e.target); } }), { threshold: .6 });
+    nums.forEach((el) => nio.observe(el));
+  }
+
   const reveals = $$('.reveal');
   if (reveals.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.classList.add('js-reveal');
@@ -493,7 +506,7 @@
       if (related) {
         const hits = q ? RELATED.filter(([re]) => re.test(q)) : [];
         related.hidden = !hits.length;
-        related.innerHTML = hits.length ? L('함께 보면 좋은 곳 ', 'See also ') + hits.map(([, href, t]) => `<a href="${href}">${esc(t)}</a>`).join('') : '';
+        related.innerHTML = hits.length ? L('관련 페이지 ', 'See also ') + hits.map(([, href, t]) => `<a href="${href}">${esc(t)}</a>`).join('') : '';
       }
     };
     const chips = $$('#faq-chips .chip');
@@ -633,7 +646,7 @@
       '협약 문의': { org: 'e.g. OO Construction', msg: 'e.g. Your service area, main types of work, and the methods you would like to partner on.' },
     } : {
       '견적 문의': { org: '예: OO아파트 관리사무소', msg: '예: 15층 아파트 옥상에서 비가 오면 꼭대기 층 천장에 물이 샙니다. 우레탄 방수는 5년 전에 했습니다.' },
-      '협약 문의': { org: '예: OO건설', msg: '예: 시공 지역, 주로 하는 공사, 협약을 원하는 공법 등을 적어 주세요.' },
+      '협약 문의': { org: '예: OO건설', msg: '예: 시공 지역, 주로 하는 공사, 협약을 원하는 공법 등을 입력해 주십시오.' },
     };
     let screen = null;
     const setType = (hash) => {
@@ -669,13 +682,16 @@
 
     // 무료 진단 배너에서 넘어오면 '외벽 무료 진단'을 미리 체크
     if (location.hash === '#airreka' && $('#f-part-airreka')) $('#f-part-airreka').checked = true;
+    // 메인의 공법 칸 "이 공법으로 견적 문의"에서 넘어오면 그 공사 부위를 미리 체크 (?part=roof|wall|floor)
+    const partIdx = { roof: 0, wall: 1, floor: 2 }[new URLSearchParams(location.search).get('part')];
+    if (partIdx !== undefined) { const box = $$('input[name=part]')[partIdx]; if (box) box.checked = true; }
 
     const rules = {
-      'f-name': (v) => (v.trim().length >= 2 ? '' : L('담당자 이름을 2글자 이상 적어 주세요.', 'Enter a contact name of at least 2 characters.')),
-      'f-org': (v) => (v.trim() ? '' : L('단지명이나 회사명을 적어 주세요.', 'Enter your company or complex name.')),
-      'f-tel': (v) => (/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, '')) ? '' : L('연락처를 010-1234-5678 같은 형식으로 적어 주세요.', 'Enter a Korean phone number such as 010-1234-5678.')),
-      'f-mail': (v) => (!v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : L('이메일 주소 형식을 확인해 주세요.', 'Check the email address format.')),
-      'f-msg': (v) => (v.trim().length >= 10 ? '' : L('문의 내용을 10글자 이상 적어 주세요.', 'Enter at least 10 characters of inquiry details.')),
+      'f-name': (v) => (v.trim().length >= 2 ? '' : L('담당자 이름을 2자 이상 입력해 주십시오.', 'Enter a contact name of at least 2 characters.')),
+      'f-org': (v) => (v.trim() ? '' : L('단지명 또는 회사명을 입력해 주십시오.', 'Enter your company or complex name.')),
+      'f-tel': (v) => (/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, '')) ? '' : L('연락처를 010-1234-5678 형식으로 입력해 주십시오.', 'Enter a Korean phone number such as 010-1234-5678.')),
+      'f-mail': (v) => (!v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : L('이메일 주소 형식을 확인해 주십시오.', 'Check the email address format.')),
+      'f-msg': (v) => (v.trim().length >= 10 ? '' : L('문의 내용을 10자 이상 입력해 주십시오.', 'Enter at least 10 characters of inquiry details.')),
     };
     const check = (id) => {
       const el = document.getElementById(id);
@@ -700,7 +716,7 @@
       e.preventDefault();
       let ok = Object.keys(rules).map(check).every(Boolean);
       const agree = $('#f-agree');
-      $('#f-agree-err').textContent = agree.checked ? '' : L('개인정보 수집에 동의해 주셔야 문의를 남길 수 있습니다.', 'You need to agree to the collection of personal information to send an inquiry.');
+      $('#f-agree-err').textContent = agree.checked ? '' : L('개인정보 수집에 동의하셔야 문의를 접수할 수 있습니다.', 'You need to agree to the collection of personal information to send an inquiry.');
       ok = ok && agree.checked;
       if (!ok) {
         const first = $('.bad', form) || agree;

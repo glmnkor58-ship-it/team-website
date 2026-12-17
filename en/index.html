@@ -156,15 +156,15 @@
           <input type="search" id="site-q" name="q" placeholder="e.g. Roof Guard, impregnation, paint">
           <button class="btn main" type="submit">Search</button>
         </form>
-        <p class="keys">Popular
-          <a href="faq.html?q=Roof%20Guard">Roof Guard</a>
-          <a href="faq.html?q=impregnation">Impregnation</a>
-          <a href="faq.html?q=7-step">7-step process</a>
-          <a href="faq.html?q=paint">Paints</a>
-        </p>
+        <nav class="symptoms" aria-label="Find a solution by symptom">
+          <p class="sym-label">Find a solution by symptom</p>
+          <a href="tech.html#roof"><span class="sym-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M12 13c-1.3 1.6-2 2.7-2 3.6a2 2 0 0 0 4 0c0-.9-.7-2-2-3.6z"/></svg></span><span class="sym-t"><b>Roof leaks</b><small>Roof Guard</small></span></a>
+          <a href="tech.html#wall"><span class="sym-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v6M15 9v6M9 15v6"/><path d="M13 4l-2 4 2 3-2 3 1 3"/></svg></span><span class="sym-t"><b>Exterior wall cracks</b><small>Wallter Guard</small></span></a>
+          <a href="tech.html#floor"><span class="sym-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M5 16l1.5-5h11L19 16z"/><circle cx="8" cy="17.5" r="1.5"/><circle cx="16" cy="17.5" r="1.5"/><path d="M9 8l3-4 3 4"/></svg></span><span class="sym-t"><b>Damaged parking floors</b><small>Penter Guard + 2 more</small></span></a>
+        </nav>
       </div>
     </div>
-    <a class="scroll-hint" href="#find">Scroll down ↓</a>
+    <a class="scroll-hint" href="#find">SCROLL ↓</a>
   </div>
 </section>
 <section class="lanes-band" aria-labelledby="lanes-h">
@@ -173,31 +173,37 @@
     <h2 id="lanes-h">With patented technologies, we create new value for buildings</h2>
   </div>
   <div class="lanes">
-    <a class="lane" href="tech.html#roof" style="--img:url(../images/roof-samcheok.jpg)">
+    <div class="lane" style="--img:url(../images/roof-samcheok.jpg)">
       <span class="where">Roof · Rooftop</span>
-      <h3>Roof Guard</h3>
+      <h3><a class="lane-link" href="tech.html#roof">Roof Guard</a></h3>
       <p>A composite waterproofing system designed to simultaneously resolve five major defect issues</p>
-      <span class="more">+ Learn more</span>
-    </a>
-    <a class="lane" href="tech.html#wall" style="--img:url(../images/wall-dmc.jpg)">
+      <span class="lane-btns"><span class="more" aria-hidden="true">+ Learn more</span><a class="lane-quote" href="contact.html?part=roof#quote">Get a quote for this method</a></span>
+    </div>
+    <div class="lane" style="--img:url(../images/wall-dmc.jpg)">
       <span class="where">Exterior Wall</span>
-      <h3>Wallter Guard</h3>
+      <h3><a class="lane-link" href="tech.html#wall">Wallter Guard</a></h3>
       <p>Exterior wall defects are not merely an aesthetic issue, but a sign of structural safety.</p>
-      <span class="more">+ Learn more</span>
-    </a>
-    <a class="lane" href="tech.html#floor" style="--img:url(../images/floor-parking.jpg)">
+      <span class="lane-btns"><span class="more" aria-hidden="true">+ Learn more</span><a class="lane-quote" href="contact.html?part=wall#quote">Get a quote for this method</a></span>
+    </div>
+    <div class="lane" style="--img:url(../images/floor-parking.jpg)">
       <span class="where">Floor · Parking Lot</span>
-      <h3>Penter Guard + 2 more</h3>
+      <h3><a class="lane-link" href="tech.html#floor">Penter Guard + 2 more</a></h3>
       <p>Underground parking garages endure the harshest usage conditions in any building.</p>
-      <span class="more">+ Learn more</span>
-    </a>
+      <span class="lane-btns"><span class="more" aria-hidden="true">+ Learn more</span><a class="lane-quote" href="contact.html?part=floor#quote">Get a quote for this method</a></span>
+    </div>
   </div>
 </section>
 <section class="band navy" aria-labelledby="proof-h">
   <div class="wrap reveal">
     <span class="kicker">Patents &amp; Certifications</span>
-    <h2 id="proof-h">Proven by Technology, Trusted by Certification</h2>
+    <h2 id="proof-h">Proven by Numbers, Trusted by Certification</h2>
     <p class="lead">Pentech’s technology goes beyond simple waterproofing methods — it is the embodiment of our corporate philosophy to realize a Sustainable Environment for future generations.</p>
+    <div class="stats" role="list" aria-label="Pentech technology in numbers">
+      <a role="listitem" href="tech.html#roof"><b><span class="num">618</span><small>%</small></b><span>Elongation at break before the membrane tears</span><em>Roof Guard middle coat · standard ≥ 300%</em></a>
+      <a role="listitem" href="tech.html#roof"><b><span class="num">10</span><small>+ years</small></b><span>Durability of the composite sheet method</span><em>Standard urethane: 3~5 years</em></a>
+      <a role="listitem" href="tech.html#roof"><b><span class="num">~15</span><small>°C</small></b><span>Lower surface temperature with the reflective top coat</span><em>Thermal camera comparison test</em></a>
+      <a role="listitem" href="tech.html#wall"><b><span class="num">500</span><small>hrs</small></b><span>No defects after accelerated weathering</span><em>Wallter Guard test report · all items passed</em></a>
+    </div>
     <div class="proof">
       <a href="about.html#history"><b>2007</b><span>Establishment of Pentech Co., Ltd.</span></a>
       <a href="about.html#cert"><b>13 Patents</b><span>Waterproofing methods and exterior inspection</span></a>
@@ -315,7 +321,7 @@
       </div>
       <a href="contact.html#partner">Partnership Inquiry</a>
     </div>
-    <p class="copy">Copyright PENTECH. All rights reserved. · This site is a university class assignment that redesigns pentech.kr using materials published there.</p>
+    <p class="copy">Copyright PENTECH. All rights reserved.</p>
   </div>
 </footer>
 <button type="button" class="to-top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
