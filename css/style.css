@@ -555,5 +555,18 @@ html:has(.promo[open]){overflow:hidden}
   .quick .ico{width:38px;height:38px}
   body{padding-bottom:0}
 }
-.foot{padding-bottom:120px}
-@media(min-width:861px){.foot{padding-bottom:120px}}
+/* 맨 위로 버튼 (모든 쪽) - 상담문의 바로 위(전화 버튼이 있던 자리), 전화 버튼은 그 왼쪽. 400px 이상 내리면 나타남 */
+.to-top{position:fixed;right:20px;bottom:86px;z-index:60;width:54px;height:54px;border:5px solid rgba(255,255,255,.88);background-clip:padding-box;border-radius:50%;background-color:var(--navy);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 1px rgba(24,28,97,.14),0 6px 20px rgba(24,28,97,.22);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background-color:var(--navy2)}
+.to-top svg{width:22px;height:22px}
+@media(max-width:860px){.to-top{right:16px;bottom:70px;width:50px;height:50px}}
+/* 상담 칸의 빈 영역이 맨 위로 버튼을 덮어 클릭을 막지 않게 (버튼만 눌림) */
+.quick{pointer-events:none}
+.quick a{pointer-events:auto}
+.quick .q-tel{transition:opacity .2s,transform .2s,background .2s,margin .25s}
+body:has(.to-top.show) .quick .q-tel{margin-right:64px;margin-bottom:4px}
+@media(max-width:860px){body:has(.to-top.show) .quick .q-tel{margin-right:60px;margin-bottom:2px}}
+/* 바닥글 맨 아래가 고정 버튼(맨 위로 + 상담 칸)에 가리지 않게 */
+.foot{padding-bottom:220px}
+@media(max-width:860px){.foot{padding-bottom:196px}}

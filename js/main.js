@@ -1,5 +1,5 @@
 /* ㈜펜테크 리뉴얼 사이트 - 공통 스크립트
-   0) 행사 띠 닫기, 첫 화면 전환 효과, 스크롤하면 나타나는 효과
+   0) 행사 띠 닫기, 첫 화면 전환 효과, 스크롤하면 나타나는 효과, 맨 위로 버튼
    1) 상단 메뉴·펼침 메뉴, 하단 메뉴 열고 닫기  2) 탭 전환(뒤로가기 포함)·협약사 지역 고르기·인증서 크게 보기  3) 자주 묻는 질문 검색·열고 닫기
    4) 옥상남TV 영상 문제별 분류  5) 문의 폼 입력 확인 (서버 전송 없음) */
 {
@@ -67,6 +67,20 @@
     const hint = $('.scroll-hint', hero);
     if (hint) hint.addEventListener('click', (e) => { e.preventDefault(); goFind(); });
     find.addEventListener('focusin', () => { if (!hero.classList.contains('step2')) goFind(); });
+  }
+
+  /* 0-1) 맨 위로 버튼 - 400px 이상 내리면 나타나고, 누르면 부드럽게(움직임 줄이기 설정이면 바로) 맨 위로 */
+  const toTop = $('.to-top');
+  if (toTop) {
+    const showTop = () => toTop.classList.toggle('show', window.scrollY >= 400);
+    window.addEventListener('scroll', showTop, { passive: true });
+    showTop();
+    toTop.addEventListener('click', () => {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'instant' : 'smooth' });
+      const logo = $('.top .logo');
+      if (logo) logo.focus({ preventScroll: true });   // 버튼이 숨으므로 키보드 초점은 맨 위 로고로
+    });
   }
 
   /* 1) 상단 메뉴 - ☰ 메뉴 열고 닫기 + 대분류별 펼침 메뉴 (마우스·터치·키보드) */
