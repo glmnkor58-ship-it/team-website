@@ -484,6 +484,9 @@ html:has(.promo[open]){overflow:hidden}
 .empty{background:var(--soft);border-radius:12px;padding:20px;margin-top:16px}
 .aside-link{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
 .aside-link a{font-weight:700;color:var(--blue)}
+.case-link{margin-top:32px}
+.case-link a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border:2px solid var(--blue);border-radius:999px;font-weight:700;color:var(--blue);text-decoration:none}
+.case-link a:hover,.case-link a:focus-visible{background:var(--blue);color:#fff}
 
 /* 공법 탭 3개 */
 .tabs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
