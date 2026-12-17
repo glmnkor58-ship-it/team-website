@@ -273,7 +273,7 @@ td.ok{color:var(--ok);font-weight:700}
 .faq button[aria-expanded=true]::after{content:"−"}
 .faq .ans{padding:0 4px 24px 52px;color:var(--sub);font-size:17px}
 .faq .ans[hidden]{display:none}
-.faq .tag{font-size:13px;font-weight:700;color:var(--blue);display:block;margin-bottom:2px}
+.faq .tag{background:none;padding:0;border-radius:0;white-space:normal;font-size:13px;font-weight:700;color:var(--blue);display:block;margin-bottom:2px}
 
 /* 폼 */
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
@@ -674,6 +674,8 @@ body:has(.to-top.show) .quick .q-tel{margin-right:64px;margin-bottom:4px}
 .hero-slides .slide-in{min-height:0;display:block;position:relative;z-index:2;width:100%;padding-top:clamp(48px,8vh,90px);padding-bottom:clamp(110px,16vh,150px)}
 .slide h1,.slide h2{font-size:clamp(38px,6.2vw,88px);font-weight:900;line-height:1.18;letter-spacing:-.02em;margin:0 auto 22px;max-width:none}
 .slide .sub{font-size:clamp(19px,2.1vw,26px);font-weight:700;color:#8fc2ff;margin:0 0 18px}
+/* 첫 화면 위 작은 제목(.sub)이 메뉴의 하위 목록(.sub) 규칙에 가려지지 않게 */
+.slide .sub,.hero-find .sub{display:block;position:static;width:auto;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .slide .lead{color:#e3e7ff;font-size:clamp(18px,1.7vw,22px);margin:0 auto;max-width:38em}
 .slide .acts{justify-content:center;display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .slide .pill{display:inline-block;background:#ffd23f;color:var(--navy);font-size:.8em;padding:3px 12px;border-radius:999px;margin-right:6px;vertical-align:2px}
