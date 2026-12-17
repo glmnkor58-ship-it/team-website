@@ -407,7 +407,59 @@
     fromHash();
   });
 
-  /* 2-1) 협약사 찾기 - 지역을 고르면 그 지역 협약사만 보임 */
+  /* 2-1) 협약사 찾기 (한국어판) - js/partners.js 목록을 읽어 그림. PC는 표, 휴대폰은 카드(CSS)
+     지역 칩과 협약사명 검색을 함께 적용하고, 지금 보이는 목록을 CSV(UTF-8 BOM)로 내려받음 */
+  const ptTable = $('#pt-table');
+  if (ptTable && Array.isArray(window.PENTECH_PARTNERS)) {
+    const DATA = window.PENTECH_PARTNERS;
+    const body = $('#pt-body');
+    const q = $('#pt-q');
+    const count = $('#pt-count');
+    const empty = $('#pt-empty');
+    const csvBtn = $('#pt-csv');
+    const chips = $$('#pt-chips .chip');
+    let region = 'all';
+    let shown = [];
+    // ㈜와 (주), 띄어쓰기 차이는 무시하고 찾음
+    const norm = (t) => t.replace(/㈜/g, '(주)').replace(/\s+/g, '').toLowerCase();
+    // '02-574-8127~8'처럼 번호가 여러 개면 첫 번호로 걺
+    const telHref = (t) => 'tel:' + t.split('~')[0].replace(/\D/g, '');
+    const draw = () => {
+      const k = norm(q.value);
+      shown = DATA.filter((p) => (region === 'all' || p.region === region) && (!k || norm(p.name).includes(k)));
+      body.innerHTML = shown.map((p) => `<tr><td class="pt-region">${esc(p.region)}</td><th scope="row" class="pt-name">${esc(p.name)}</th>`
+        + `<td class="pt-tel" data-label="전화"><a href="${telHref(p.tel)}">${esc(p.tel)}</a></td><td class="pt-addr" data-label="주소">${esc(p.addr)}</td></tr>`).join('');
+      const where = region === 'all' ? '전체' : region;
+      count.textContent = q.value.trim() ? `${where}에서 '${q.value.trim()}' 검색 결과 ${shown.length}곳` : `${where} 협약사 ${shown.length}곳`;
+      empty.hidden = shown.length > 0;
+      ptTable.hidden = !shown.length;
+      csvBtn.disabled = !shown.length;
+    };
+    chips.forEach((c) => c.addEventListener('click', () => {
+      chips.forEach((x) => x.setAttribute('aria-pressed', x === c));
+      region = c.dataset.region;
+      draw();
+    }));
+    q.addEventListener('input', draw);
+    const cell = (v) => `"${String(v).replace(/"/g, '""')}"`;
+    csvBtn.addEventListener('click', () => {
+      const lines = [['지역', '협약사명', '전화번호', '주소'], ...shown.map((p) => [p.region, p.name, p.tel, p.addr])]
+        .map((r) => r.map(cell).join(','));
+      // 엑셀에서 한글이 깨지지 않게 맨 앞에 BOM을 붙인 UTF-8
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' });
+      const kw = q.value.trim().replace(/[\\/:*?"<>|\s]+/g, '');
+      const a = document.createElement('a');
+      a.download = `펜테크_협약사_${region === 'all' ? '전체' : region}${kw ? '_' + kw : ''}.csv`;
+      a.href = URL.createObjectURL(blob);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+    draw();
+  }
+
+  /* 2-1') 영어판 협약사 찾기 - 표에 있는 줄을 지역으로 거름 */
   const ptList = $('#pt-list');
   if (ptList) {
     const rows = $$('tbody tr', ptList);

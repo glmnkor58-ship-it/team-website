@@ -539,6 +539,43 @@ html:has(.promo[open]){overflow:hidden}
 /* 협약사 찾기 */
 .partners th:first-child,.partners td:first-child{width:9em;white-space:nowrap}
 .partners td:first-child{color:var(--sub)}
+/* 협약사 찾기 (한국어판): 글자 18px 이상, 메뉴처럼 남색·파랑. PC 표, 760px 이하 카드 */
+#p-partners .chip{font-size:18px}
+.pt-tools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin-top:20px}
+.pt-find{flex:1 1 320px;max-width:520px}
+.pt-find label{display:block;font-weight:700;color:var(--navy);margin-bottom:6px}
+.pt-find input{width:100%;min-height:56px;box-sizing:border-box;border:2px solid var(--line);border-radius:12px;padding:0 16px;font:inherit;font-size:18px;color:var(--ink);background:#fff}
+.pt-find input:focus{border-color:var(--navy);outline:3px solid rgba(22,115,214,.25);outline-offset:1px}
+.pt-csv{min-height:56px;padding:0 20px;color:var(--navy);border-color:var(--line);background:#fff}
+.pt-csv:hover{border-color:var(--navy)}
+.pt-csv:disabled{opacity:.5;cursor:not-allowed}
+.pt-table{font-size:18px;table-layout:auto}
+.pt-table thead th{white-space:nowrap}
+.pt-table th,.pt-table td{padding:14px 14px;vertical-align:top}
+.pt-table tbody tr:hover{background:var(--sky)}
+.pt-region{color:var(--sub);white-space:nowrap;width:6.5em}
+.pt-table .pt-name{font-weight:700;color:var(--navy);background:none;min-width:10em}
+.pt-tel{white-space:nowrap}
+.pt-tel a{color:var(--blue);font-weight:700;text-decoration:none;display:inline-block;min-height:28px}
+.pt-tel a:hover{text-decoration:underline}
+.pt-addr{color:var(--ink)}
+.pt-empty{margin:20px 0 0;padding:24px;border:1px dashed var(--line);border-radius:14px;background:var(--soft);font-size:18px;text-align:center}
+.pt-src,.pt-next{font-size:18px;margin:20px 0 0}
+.pt-src{color:var(--sub)}
+.pt-next a,.pt-src a{color:var(--blue);font-weight:700}
+@media(max-width:760px){
+  .pt-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .pt-table,.pt-table tbody{display:block;background:none}
+  .pt-table tr{display:block;margin-bottom:12px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 2px 6px rgba(24,28,97,.05)}
+  .pt-table tbody tr:hover{background:#fff}
+  .pt-table th,.pt-table td{display:block;padding:0;border:0;width:auto}
+  .pt-region{display:inline-block!important;padding:2px 12px!important;border-radius:999px;background:var(--sky);color:var(--navy);font-weight:700;margin-bottom:8px}
+  .pt-table .pt-name{font-size:20px;margin-bottom:8px;min-width:0}
+  .pt-tel,.pt-addr{display:flex!important;gap:10px;margin-top:4px}
+  .pt-tel::before,.pt-addr::before{content:attr(data-label);flex:none;width:2.6em;font-weight:700;color:var(--sub)}
+  .pt-tel a{min-height:44px;display:inline-flex;align-items:center;margin-top:-8px;margin-bottom:-8px}
+  .pt-csv{flex:1 1 100%}
+}
 
 /* 문의 페이지: 양식이 바로 보이게 */
 .ask-band{padding-top:clamp(32px,5vw,56px)}
